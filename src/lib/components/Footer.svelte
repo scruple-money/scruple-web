@@ -21,7 +21,9 @@
           <a href="/#run">Run a node</a>
         </div>
         <div>
-          <p class="mono head">Code</p>
+          <p class="mono head">Scruple</p>
+          <a href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">Block explorer <span class="arr">↗</span></a>
+          <a href="https://docs.scruple.money" target="_blank" rel="noopener noreferrer">Documentation <span class="arr">↗</span></a>
           <a href="https://github.com/scruple-money" target="_blank" rel="noopener noreferrer">GitHub organization <span class="arr">↗</span></a>
         </div>
         <div>

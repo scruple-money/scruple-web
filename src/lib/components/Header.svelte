@@ -6,6 +6,8 @@
   const links = [
     { href: '/whitepaper/', label: 'Whitepaper' },
     { href: '/spec/', label: 'Specification' },
+    { href: 'https://explorer.scruple.money', label: 'Explorer', external: true },
+    { href: 'https://docs.scruple.money', label: 'Docs', external: true },
     { href: '/#thesis', label: 'Thesis' },
     { href: '/#economics', label: 'Economics' },
     { href: '/#launch', label: 'Fair launch' }
@@ -30,8 +32,10 @@
       {#each links as link}
         <a
           href={link.href}
-          class:active={link.href.startsWith('/') && !link.href.includes('#') && path.startsWith(link.href)}
-        >{link.label}</a>
+          class:active={!link.external && link.href.startsWith('/') && !link.href.includes('#') && path.startsWith(link.href)}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+        >{link.label}{#if link.external}<span class="ext" aria-hidden="true">↗</span>{/if}</a>
       {/each}
     </nav>
 
@@ -54,9 +58,14 @@
     <div class="mobile" id="mobile-menu">
       <nav aria-label="Mobile">
         {#each links as link, i}
-          <a href={link.href} onclick={close}>
+          <a
+            href={link.href}
+            onclick={close}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
             <span class="idx mono">0{i + 1}</span>
-            <span>{link.label}</span>
+            <span>{link.label}{#if link.external}<span class="ext" aria-hidden="true">↗</span>{/if}</span>
           </a>
         {/each}
       </nav>
@@ -123,6 +132,13 @@
   .nav a.active {
     color: var(--rust);
     border-color: var(--rust);
+  }
+
+  .nav a .ext,
+  .mobile nav a .ext {
+    margin-left: 0.28em;
+    color: var(--rust);
+    font-size: 0.8em;
   }
 
   .actions {
@@ -208,6 +224,10 @@
   .mobile nav a .idx {
     color: var(--rust);
     font-size: 0.58rem;
+  }
+
+  .mobile nav a .ext {
+    font-size: 0.5em;
   }
 
   .mobile-foot {

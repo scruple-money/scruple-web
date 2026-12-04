@@ -2,6 +2,8 @@
 
 Website and whitepaper for **Scruple (`XSL` / `℈`)** — a minimalist, post-quantum, CPU-mined UTXO cryptocurrency. Built with **Svelte 5 + SvelteKit**, prerendered to a fully static site.
 
+Live at <https://scruple.money>. The documentation is at <https://docs.scruple.money> and the testnet block explorer is at <https://explorer.scruple.money>.
+
 Content is derived from the reference protocol in `../scruple` (`SPEC.md`, `README.md`, `src/params.rs`).
 
 ## Pages

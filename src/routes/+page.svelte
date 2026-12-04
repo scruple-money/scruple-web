@@ -449,6 +449,12 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
           Devnet uses the same five-minute rules with easy difficulty, so you can mine, spend, and
           reorganise on a laptop before any value is at stake.
         </p>
+        <p class="small">
+          New here? Follow the
+          <a class="text-link" href="https://docs.scruple.money/getting-started.html" target="_blank" rel="noopener noreferrer">getting-started guide</a>
+          or watch the chain on the
+          <a class="text-link" href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">block explorer</a>.
+        </p>
       </div>
       <Terminal />
     </div>
@@ -484,6 +490,10 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
         </p>
       </div>
     </div>
+    <p class="small status-links" data-reveal>
+      Live chain: <a class="text-link" href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">explorer.scruple.money</a>
+      · Guides: <a class="text-link" href="https://docs.scruple.money" target="_blank" rel="noopener noreferrer">docs.scruple.money</a>
+    </p>
   </div>
 </section>
 
@@ -1193,6 +1203,21 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   .status-note {
     margin-top: 1.4rem;
     max-width: 46ch;
+  }
+
+  .status-links {
+    margin-top: 1.8rem;
+  }
+
+  .text-link {
+    color: var(--rust-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .text-link:hover {
+    color: var(--rust);
   }
 
   .cta {
