@@ -21,6 +21,10 @@
           <a href="/#run">Run a node</a>
         </div>
         <div>
+          <p class="mono head">Code</p>
+          <a href="https://github.com/scruple-money" target="_blank" rel="noopener noreferrer">GitHub organization <span class="arr">↗</span></a>
+        </div>
+        <div>
           <p class="mono head">Status</p>
           <p class="stat">v0.1-alpha</p>
           <p class="stat">Mainnet candidate</p>
@@ -76,7 +80,7 @@
 
   .cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
   }
 
@@ -96,6 +100,10 @@
 
   .cols a:hover {
     color: var(--paper-hi);
+  }
+
+  .cols a .arr {
+    color: var(--rust);
   }
 
   .cols .stat {
