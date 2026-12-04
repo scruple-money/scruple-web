@@ -1,0 +1,245 @@
+<script>
+  import { page } from '$app/state';
+
+  let open = $state(false);
+
+  const links = [
+    { href: '/whitepaper/', label: 'Whitepaper' },
+    { href: '/spec/', label: 'Specification' },
+    { href: '/#thesis', label: 'Thesis' },
+    { href: '/#economics', label: 'Economics' },
+    { href: '/#launch', label: 'Fair launch' }
+  ];
+
+  let path = $derived(page.url.pathname);
+
+  function close() {
+    open = false;
+  }
+</script>
+
+<svelte:window onkeydown={(e) => e.key === 'Escape' && close()} />
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Scruple home" onclick={close}>
+      <img class="brand-logo" src="/scruple-logo.svg" alt="Scruple" width="136" height="38" />
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {#each links as link}
+        <a
+          href={link.href}
+          class:active={link.href.startsWith('/') && !link.href.includes('#') && path.startsWith(link.href)}
+        >{link.label}</a>
+      {/each}
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-sm" href="/whitepaper/">Read the paper <span class="arr">↗</span></a>
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        onclick={() => (open = !open)}
+      >
+        <span class="menu-label">{open ? 'Close' : 'Menu'}</span>
+        <span class="menu-icon" class:is-open={open} aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  {#if open}
+    <div class="mobile" id="mobile-menu">
+      <nav aria-label="Mobile">
+        {#each links as link, i}
+          <a href={link.href} onclick={close}>
+            <span class="idx mono">0{i + 1}</span>
+            <span>{link.label}</span>
+          </a>
+        {/each}
+      </nav>
+      <div class="mobile-foot">
+        <p class="mono">Post-quantum · CPU-mined · No premine</p>
+        <a class="btn" href="/whitepaper/" onclick={close}>Read the whitepaper <span class="arr">↗</span></a>
+      </div>
+    </div>
+  {/if}
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(243, 239, 228, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    max-width: var(--max);
+    margin: 0 auto;
+    height: var(--header-h);
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    height: 38px;
+    width: auto;
+    display: block;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2.1rem);
+  }
+
+  .nav a {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid transparent;
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  .nav a:hover,
+  .nav a.active {
+    color: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 0;
+    padding: 0.5rem 0;
+  }
+
+  .menu-label {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .menu-icon {
+    width: 18px;
+    height: 10px;
+    position: relative;
+    display: block;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 1px;
+    background: var(--ink);
+    transition: transform 160ms ease, top 160ms ease;
+  }
+
+  .menu-icon::before {
+    top: 1px;
+  }
+
+  .menu-icon::after {
+    top: 8px;
+  }
+
+  .menu-icon.is-open::before {
+    top: 4px;
+    transform: rotate(45deg);
+  }
+
+  .menu-icon.is-open::after {
+    top: 4px;
+    transform: rotate(-45deg);
+  }
+
+  .mobile {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    padding: 1.5rem var(--gutter) 2rem;
+  }
+
+  .mobile nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--display);
+    font-size: 2rem;
+  }
+
+  .mobile nav a .idx {
+    color: var(--rust);
+    font-size: 0.58rem;
+  }
+
+  .mobile-foot {
+    margin-top: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .mobile-foot p {
+    color: var(--muted);
+  }
+
+  @media (max-width: 1080px) {
+    .nav {
+      display: none;
+    }
+
+    .menu-btn {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .actions .btn {
+      display: none;
+    }
+
+    .brand-logo {
+      height: 32px;
+    }
+  }
+</style>
