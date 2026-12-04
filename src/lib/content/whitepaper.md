@@ -16,7 +16,7 @@ Proof of work is a Sybil-resistance mechanism, but its neutrality depends on the
 
 ### Allocation by privilege
 
-A monetary network's initial allocation is its most consequential political decision. Premines, ICOs, and private early mining concentrate supply before the public can participate, and the resulting concentration persists regardless of how "decentralised" the subsequent protocol is. Scruple launches with **no premine, no ICO, no private early mining, and no allocation of any kind** to the authors. The genesis block and the first proof-of-work seed are derived from a public, signed Nostr event published at launch, so that the earliest possible moment anyone could have mined is the moment everyone else could have too.
+A monetary network's initial allocation is its most consequential political decision. Premines, ICOs, and private early mining concentrate supply before the public can participate, and the resulting concentration persists regardless of how "decentralised" the subsequent protocol is. Scruple launches with **no premine, no ICO, no private early mining, and no allocation of any kind** to the authors. Every network derives its genesis block and initial proof-of-work seed deterministically from its hardcoded network seed and timestamp — with zero external protocol dependencies — and every spendable scruple enters circulation through open RandomX mining starting at Block 1.
 
 ### Design response
 
@@ -36,9 +36,9 @@ Post-quantum security is not a roadmap item. It is the reason the transaction fo
 
 Mining must remain accessible to ordinary hardware for as long as the network exists. Scruple commits to a RandomX-based proof of work with automatic epoch seed rotation, so that mining parameters evolve deterministically with the chain rather than through contentious algorithm swaps.
 
-### Verifiable fair launch
+### Self-contained genesis
 
-"Fair launch" is usually a marketing claim. In Scruple it is a cryptographic claim: the genesis block hash and the epoch-zero RandomX key are functions of a public event whose timestamp is independently witnessed by third-party relays. Anyone can recompute both and compare them against a running node.
+A protocol built to ossify for decades should not depend on external networks or third-party relays remaining alive to verify its origin. Each Scruple network derives its genesis block hash and epoch-zero RandomX key deterministically from its network seed and genesis timestamp, so any node can recompute and verify them offline forever.
 
 ### Bounded participation
 
@@ -98,7 +98,7 @@ Domain separation prevents cross-context hash reuse by construction. A digest co
 | `scruple-merkle-node` | Merkle internal node |
 | `scruple-block-root-v1` | Combined txid/wtxid block commitment |
 | `scruple-header-v1` | Block identifier |
-| `scruple-genesis-anchor-v1` | Genesis block `prev_hash` commitment |
+| `scruple-genesis-v1` | Genesis block `prev_hash` commitment and burn output |
 | `scruple-rx-genesis` | Epoch-zero RandomX seed |
 | `scruple-hd-v1` | HD wallet child derivation |
 | `scruple-rbf-shrink-v1` | Non-consensus FSS-RBF change-shrink proof (`MSG_TX_BUMP`) |
@@ -303,38 +303,37 @@ Scarcity in Scruple is therefore a **rate**, not a terminal number. Nothing abou
 
 Fees are voluntary and market-discovered. Default node policy relays transactions at a minimum of one grain per byte and bounds the mempool at 50,000,000 bytes, evicting the lowest fee-rate entries when full. These are local policy parameters, not consensus rules; nodes may tune them without forking.
 
-## Fair launch
+## Genesis and launch
 
-### The Nostr anchor
+### Deterministic genesis
 
-Scruple launches directly to mainnet with no premine, no ICO, and no private early mining. The mechanism that makes this verifiable is a public, signed **Nostr event**, published at launch, whose identifier anchors both the genesis block and the epoch-zero RandomX seed.
-
-A Nostr event identifier is the SHA-256 hash of the event's canonical serialisation, signed by the author's Schnorr key and broadcast across independent relays that timestamp and archive it. Before the announcement, nobody can know the exact 32-byte identifier — particularly when the note also cites fresh external entropy, such as a recent Bitcoin block hash published minutes earlier.
+Scruple launches directly to mainnet with no premine, no ICO, no foundation treasury, and no author allocation. Rather than anchoring genesis to an external messaging protocol or third-party relay network that could degrade or disappear over time, each Scruple network (`mainnet`, `testnet`, `devnet`) derives its Height-0 genesis block and epoch-zero RandomX seed deterministically from its ASCII `genesis_seed` (`"scruple-mainnet-genesis-v1"`, `"scruple-testnet-genesis-v1"`, `"scruple-devnet-genesis-v1"`) and `genesis_timestamp` (`u64_le`):
 
 ```text
-genesis_block_hash    = f(nostr_event_id, genesis_timestamp)
-randomx_epoch0_seed   = g(nostr_event_id)
+genesis_preimage     = genesis_seed || genesis_timestamp (u64_le)
+
+genesis_commitment   = BLAKE3("scruple-genesis-v1" || genesis_preimage)
+genesis_randomx_seed = BLAKE3("scruple-rx-genesis" || genesis_preimage)
 ```
 
-Both the parent hash that Block 1 must reference and the RandomX key that Block 1 must satisfy are unknown until the launch note exists. Any block mined earlier against a placeholder anchor fails parent lookup, RandomX verification, or both. Pre-mining is not prohibited by policy; it is rendered useless by construction.
+The deterministic Height-0 block contains a single unspendable burn coinbase output (never inserted into the active UTXO set), sets `header.prev_hash = genesis_commitment`, and uses `genesis_randomx_seed` as the RandomX program key for heights `1..=2111` before automatic epoch rotation takes over. Because the derivation is completely self-contained, verifying the genesis block never requires external network state, relay archives, or extra launch flags.
 
 ### Verification
 
-Anyone can verify the launch independently:
+Anyone can inspect and verify any network's genesis offline:
 
-1. Fetch the launch note from multiple independent Nostr relays. Verify the Schnorr signature and that `event_id` equals the SHA-256 of the canonical serialisation. Check the timestamp and any embedded external entropy.
-2. Run the deterministic genesis inspector:
+1. Run the deterministic genesis inspector:
 
 ```bash
-scruple genesis --network mainnet --nostr-event <64-hex-event-id> --timestamp <unix-ts>
+scruple genesis --network mainnet
 ```
 
-3. Confirm that the printed `genesis_hash` and `randomx_epoch0_seed` match the compiled mainnet node bit-for-bit.
-4. Confirm that Block 1's `prev_hash` equals `genesis_hash`, that its timestamp follows the genesis timestamp, and that it verifies under `randomx_epoch0_seed`.
+2. Confirm that the printed `genesis_hash` and `randomx_epoch0_seed` match the running mainnet node (`scruple info`) bit-for-bit.
+3. Confirm that Block 1's `prev_hash` equals `genesis_hash`, that its timestamp follows `genesis_timestamp`, and that it verifies under `randomx_epoch0_seed`.
 
-### What it proves and does not prove
+### Scope of guarantees
 
-The construction proves that no valid mining could have occurred before the anchor existed. It does not prove anything about hashrate distribution after launch, about the honesty of the authors in other respects, or about the quality of the implementation. Fair launch is a property of the starting conditions, not a substitute for ongoing scrutiny.
+Deterministic genesis guarantees that every node on a given network agrees on Height 0 and Epoch 0 with zero external dependencies or configuration ambiguity. It does not substitute for public release discipline, independent review of the implementation, or ongoing scrutiny of hashrate distribution after launch.
 
 ## Network and privacy
 
@@ -412,7 +411,7 @@ The software is **v0.1-alpha**. The consensus rules in this document are frozen 
 
 Scruple is an argument about restraint. A monetary protocol does not need a scripting language, a treasury, a foundation, a premine, or an ever-expanding feature list. It needs a small set of rules that are easy to verify, expensive to break, and open to anyone with an ordinary computer.
 
-By committing to post-quantum signatures from the first block, CPU-first proof of work, a perpetual one-scruple subsidy, and a genesis anchored to a public event, Scruple aims to be a currency whose guarantees are structural rather than promotional. The measure of the system is whether it still makes sense when nobody is marketing it.
+By committing to post-quantum signatures from the first block, CPU-first proof of work, a perpetual one-scruple subsidy, and a self-contained deterministic genesis, Scruple aims to be a currency whose guarantees are structural rather than promotional. The measure of the system is whether it still makes sense when nobody is marketing it.
 
 ## Appendix A: Consensus constants
 
@@ -474,5 +473,4 @@ Coinbase transactions carry neither inputs nor an authorisation trailer. Decodin
 4. *BLAKE3.* O'Connor, Aumasson, Neves, Wilcox-O'Hearn — domain-separated hashing throughout consensus.
 5. *Dandelion++: Lightweight Cryptocurrency Networking with Formal Anonymity Guarantees.* Fanti et al. — stem/fluff transaction relay.
 6. *BIP-39: Mnemonic Code for Generating Deterministic Keys.* — wallet seed representation.
-7. *NIP-01: Basic Protocol Flow Description.* — Nostr event identifiers and signatures used for the launch anchor.
-8. *Argon2.* Biryukov, Dinu, Khovratovich — memory-hard password-based key derivation for wallet encryption.
+7. *Argon2.* Biryukov, Dinu, Khovratovich — memory-hard password-based key derivation for wallet encryption.

@@ -44,8 +44,8 @@
         'cargo run --release -p scruple-gui -- --network devnet --data-dir ./n2 --wallet ./bob.json \\',
         '  --p2p 127.0.0.1:18334 --rpc 127.0.0.1:18335 --peer 127.0.0.1:18333',
         '',
-        '# Verify a fair launch against the published Nostr anchor',
-        './target/release/scruple genesis --network mainnet --nostr-event <64-hex-event-id> --timestamp <unix-ts>',
+        '# Inspect deterministic mainnet genesis & RandomX epoch-0 seed',
+        './target/release/scruple genesis --network mainnet',
         './target/release/scruple info --rpc 127.0.0.1:18332'
       ]
     }

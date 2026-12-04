@@ -8,7 +8,7 @@
   <title>Scruple Protocol Specification — v1.0</title>
   <meta
     name="description"
-    content="The complete Scruple (XSL / ℈) protocol specification: frozen consensus constants, canonical wire formats, SQIsign authorisation, RandomX proof of work, LWMA difficulty, and fair launch."
+    content="The complete Scruple (XSL / ℈) protocol specification: frozen consensus constants, canonical wire formats, SQIsign authorisation, RandomX proof of work, LWMA difficulty, and deterministic genesis."
   />
 </svelte:head>
 

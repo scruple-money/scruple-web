@@ -8,7 +8,7 @@ Content is derived from the reference protocol in `../scruple` (`SPEC.md`, `READ
 
 | Route | What it is |
 | --- | --- |
-| `/` | Landing page: thesis, SQIsign cryptography, RandomX mining, ledger anatomy, interactive emission calculator and supply chart, Nostr fair launch, node quickstart, status |
+| `/` | Landing page: thesis, SQIsign cryptography, RandomX mining, ledger anatomy, interactive emission calculator and supply chart, deterministic genesis & fair launch, node quickstart, status |
 | `/whitepaper/` | Full whitepaper (19 sections + appendices) with sticky contents, reading progress, print styles |
 | `/spec/` | The complete protocol specification rendered from `SPEC.md` |
 | `/scruple-whitepaper.pdf` | 28-page A4 PDF of the whitepaper, generated with headless Chromium |

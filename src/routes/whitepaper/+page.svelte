@@ -4,14 +4,14 @@
   let { data } = $props();
 
   const abstract =
-    'Scruple is a minimalist, post-quantum, CPU-mined UTXO currency. It replaces elliptic-curve signatures with SQIsign Level 1, uses RandomX proof of work with automatic epoch rotation, and emits one scruple per block forever. Compact positional outpoints, deduplicated per-address authorisations, and canonical ordering keep transactions small and unremarkable in shape despite larger post-quantum signatures. Genesis and the first proof-of-work seed are derived from a public signed Nostr event, making pre-mining impossible rather than merely prohibited. This paper specifies the consensus rules, the emission schedule, and the security trade-offs, and explains why the protocol is designed to ossify.';
+    'Scruple is a minimalist, post-quantum, CPU-mined UTXO currency. It replaces elliptic-curve signatures with SQIsign Level 1, uses RandomX proof of work with automatic epoch rotation, and emits one scruple per block forever. Compact positional outpoints, deduplicated per-address authorisations, and canonical ordering keep transactions small and unremarkable in shape despite larger post-quantum signatures. Each network derives its genesis block and initial proof-of-work seed deterministically with no premine, no ICO, and no external protocol dependencies. This paper specifies the consensus rules, the emission schedule, and the security trade-offs, and explains why the protocol is designed to ossify.';
 </script>
 
 <svelte:head>
   <title>Scruple Whitepaper — A post-quantum, CPU-mined currency</title>
   <meta
     name="description"
-    content="The Scruple whitepaper: SQIsign post-quantum signatures, RandomX proof of work, compact UTXOs, fixed tail emission, and a Nostr-anchored fair launch."
+    content="The Scruple whitepaper: SQIsign post-quantum signatures, RandomX proof of work, compact UTXOs, fixed tail emission, and a self-contained deterministic genesis."
   />
 </svelte:head>
 

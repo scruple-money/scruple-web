@@ -36,7 +36,7 @@
     {
       num: '03',
       title: 'Fair by construction',
-      body: 'No premine, no ICO, no private early mining. Genesis and the first mining seed are bound to a public Nostr event published at launch.'
+      body: 'No premine, no ICO, no author allocation. Genesis and the initial mining seed are derived deterministically with zero external protocol dependencies.'
     }
   ];
 
@@ -82,8 +82,7 @@
 
   const todo = [
     'Independent consensus and cryptography audit',
-    'Public Nostr launch anchor and genesis inspection',
-    'Seed-node and relay infrastructure',
+    'Mainnet seed-node infrastructure',
     'Reproducible release builds',
     'A second implementation from the specification'
   ];
@@ -356,7 +355,7 @@
   <div class="container">
     <div class="sec-head" data-reveal>
       <span class="num">06 / FAIR LAUNCH</span>
-      <h2>No head start.<br /><em>Provably.</em></h2>
+      <h2>No premine.<br /><em>Zero dependencies.</em></h2>
     </div>
 
     <div class="launch-grid" data-reveal>
@@ -364,31 +363,31 @@
         <article>
           <span class="step-num mono">01</span>
           <div>
-            <h3>A public anchor</h3>
+            <h3>Zero special allocation</h3>
             <p>
-              At launch, a signed Nostr note is broadcast to independent relays. Its 32-byte event ID
-              — potentially citing fresh external entropy such as a recent Bitcoin block hash — cannot
-              be known in advance.
+              No premine, no ICO, no foundation treasury, and no author allocation. Every spendable
+              coin in the supply enters through open RandomX mining starting at Block 1.
             </p>
           </div>
         </article>
         <article>
           <span class="step-num mono">02</span>
           <div>
-            <h3>Genesis commits to it</h3>
+            <h3>Deterministic genesis</h3>
             <p>
-              The genesis block hash and the epoch-zero RandomX seed are both derived from that event
-              ID. Block 1's parent and its mining key are therefore unknowable before the note exists.
+              Each network (<code>mainnet</code>, <code>testnet</code>, <code>devnet</code>) derives
+              its Height-0 unspendable burn block and epoch-zero RandomX seed directly from its
+              network seed and genesis timestamp via domain-separated BLAKE3.
             </p>
           </div>
         </article>
         <article>
           <span class="step-num mono">03</span>
           <div>
-            <h3>Pre-mining becomes pointless</h3>
+            <h3>No external protocol risk</h3>
             <p>
-              Anything mined earlier against a placeholder anchor fails parent lookup, RandomX
-              verification, or both. Fair launch is enforced by construction, not by promise.
+              Genesis does not depend on third-party relays, external blockchains, or off-chain
+              proofs that could disappear over decades. Verification stays completely self-contained.
             </p>
           </div>
         </article>
@@ -397,8 +396,8 @@
           <div>
             <h3>Anyone can check</h3>
             <p>
-              Verify the note's Schnorr signature, recompute genesis locally, and compare against a
-              running node. The whole audit takes seconds.
+              Recompute any network's genesis hash and epoch-zero RandomX seed offline in a single
+              command, then compare bit-for-bit against your running node.
             </p>
           </div>
         </article>
@@ -406,17 +405,14 @@
 
       <aside class="receipt">
         <div class="stamp" aria-hidden="true">No premine</div>
-        <p class="mono receipt-head">Genesis verification</p>
+        <p class="mono receipt-head">Genesis inspection</p>
         <dl>
           <div><dt class="mono">Network</dt><dd>mainnet</dd></div>
           <div><dt class="mono">Genesis timestamp</dt><dd>2026-12-03 00:00:00 UTC</dd></div>
-          <div><dt class="mono">Anchor</dt><dd>signed Nostr event ID</dd></div>
-          <div><dt class="mono">Epoch-0 seed</dt><dd>derived from the same event</dd></div>
+          <div><dt class="mono">Genesis seed</dt><dd>scruple-mainnet-genesis-v1</dd></div>
+          <div><dt class="mono">Epoch-0 seed</dt><dd>BLAKE3("scruple-rx-genesis" || seed || ts)</dd></div>
         </dl>
-        <pre><code>scruple genesis \
-  --network mainnet \
-  --nostr-event &lt;64-hex-event-id&gt; \
-  --timestamp &lt;unix-ts&gt;
+        <pre><code>scruple genesis --network mainnet
 
 # compare with your node
 scruple info --rpc 127.0.0.1:18332</code></pre>
