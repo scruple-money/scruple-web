@@ -4,6 +4,34 @@
   import BlockAnatomy from '$lib/components/BlockAnatomy.svelte';
   import EmissionCalculator from '$lib/components/EmissionCalculator.svelte';
   import Terminal from '$lib/components/Terminal.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
+
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://scruple.money/#organization',
+        name: 'Scruple',
+        url: 'https://scruple.money/',
+        logo: 'https://scruple.money/icon-512.png',
+        sameAs: [
+          'https://github.com/scruple-money',
+          'https://docs.scruple.money/',
+          'https://explorer.scruple.money/'
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://scruple.money/#website',
+        url: 'https://scruple.money/',
+        name: 'Scruple',
+        description:
+          'Scruple (XSL / ℈) is a minimalist, post-quantum, CPU-mined UTXO currency with SQIsign signatures, RandomX proof of work, one scruple per block forever, and no premine.',
+        publisher: { '@id': 'https://scruple.money/#organization' }
+      }
+    ]
+  };
 
   const marquee = [
     'No premine',
@@ -105,13 +133,15 @@
   });
 </script>
 
-<svelte:head>
-  <title>Scruple (XSL / ℈) — Money measured in grains</title>
-  <meta
-    name="description"
-    content="Scruple is a minimalist, post-quantum, CPU-mined UTXO currency. One scruple per block forever, SQIsign signatures, RandomX proof of work, and no premine."
-  />
-</svelte:head>
+<SeoHead
+  title="Scruple (XSL / ℈) — Money measured in grains"
+  description="Scruple (XSL / ℈) is a minimalist, post-quantum, CPU-mined UTXO currency. SQIsign signatures, RandomX proof of work, one scruple per block forever, and no premine."
+  path="/"
+  image="/og-image.png"
+  imageAlt="Scruple — Money measured in grains. Post-quantum, CPU-mined UTXO currency (XSL / ℈)."
+  type="website"
+  jsonLd={homeJsonLd}
+/>
 
 <section class="hero">
   <div class="container hero-grid">

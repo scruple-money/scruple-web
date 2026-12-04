@@ -1,5 +1,37 @@
 <script>
   import DocToc from '$lib/components/DocToc.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
+
+  const whitepaperJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ScholarlyArticle',
+        headline: 'Scruple: A minimalist, post-quantum, CPU-mined UTXO currency',
+        name: 'Scruple Whitepaper',
+        version: '1.0',
+        datePublished: '2026-12-03',
+        url: 'https://scruple.money/whitepaper/',
+        image: 'https://scruple.money/og-whitepaper.png',
+        inLanguage: 'en',
+        author: { '@type': 'Organization', name: 'Scruple', url: 'https://scruple.money/' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Scruple',
+          logo: { '@type': 'ImageObject', url: 'https://scruple.money/icon-512.png' }
+        },
+        description:
+          'The Scruple whitepaper: SQIsign post-quantum signatures, RandomX proof of work, compact positional UTXOs, fixed tail emission, and a self-contained deterministic genesis.'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Scruple', item: 'https://scruple.money/' },
+          { '@type': 'ListItem', position: 2, name: 'Whitepaper', item: 'https://scruple.money/whitepaper/' }
+        ]
+      }
+    ]
+  };
 
   let { data } = $props();
 
@@ -7,13 +39,16 @@
     'Scruple is a minimalist, post-quantum, CPU-mined UTXO currency. It replaces elliptic-curve signatures with SQIsign Level 1, uses RandomX proof of work with automatic epoch rotation, and emits one scruple per block forever. Compact positional outpoints, deduplicated per-address authorisations, and canonical ordering keep transactions small and unremarkable in shape despite larger post-quantum signatures. Each network derives its genesis block and initial proof-of-work seed deterministically with no premine, no ICO, and no external protocol dependencies. This paper specifies the consensus rules, the emission schedule, and the security trade-offs, and explains why the protocol is designed to ossify.';
 </script>
 
-<svelte:head>
-  <title>Scruple Whitepaper — A post-quantum, CPU-mined currency</title>
-  <meta
-    name="description"
-    content="The Scruple whitepaper: SQIsign post-quantum signatures, RandomX proof of work, compact UTXOs, fixed tail emission, and a self-contained deterministic genesis."
-  />
-</svelte:head>
+<SeoHead
+  title="Scruple Whitepaper — A post-quantum, CPU-mined currency"
+  description="The Scruple whitepaper (v1.0): SQIsign post-quantum signatures, RandomX proof of work, compact positional UTXOs, fixed tail emission, and a self-contained deterministic genesis."
+  path="/whitepaper/"
+  image="/og-whitepaper.png"
+  imageAlt="Scruple Whitepaper v1.0 — A minimalist, post-quantum, CPU-mined UTXO currency."
+  type="article"
+  keywords="Scruple whitepaper, XSL, SQIsign Level 1, RandomX, post-quantum cryptocurrency, UTXO, tail emission, fair launch"
+  jsonLd={whitepaperJsonLd}
+/>
 
 <article class="wp">
   <header class="cover">

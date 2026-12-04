@@ -1,16 +1,51 @@
 <script>
   import DocToc from '$lib/components/DocToc.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
+
+  const specJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: 'Scruple Protocol Specification (v1.0)',
+        name: 'Scruple Protocol Specification',
+        version: '1.0',
+        datePublished: '2026-12-03',
+        url: 'https://scruple.money/spec/',
+        image: 'https://scruple.money/og-spec.png',
+        inLanguage: 'en',
+        author: { '@type': 'Organization', name: 'Scruple', url: 'https://scruple.money/' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Scruple',
+          logo: { '@type': 'ImageObject', url: 'https://scruple.money/icon-512.png' }
+        },
+        description:
+          'The complete Scruple (XSL / ℈) protocol specification: frozen consensus constants, canonical wire formats, SQIsign authorisation, RandomX proof of work, LWMA difficulty, and deterministic genesis.'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Scruple', item: 'https://scruple.money/' },
+          { '@type': 'ListItem', position: 2, name: 'Protocol Specification', item: 'https://scruple.money/spec/' }
+        ]
+      }
+    ]
+  };
 
   let { data } = $props();
 </script>
 
-<svelte:head>
-  <title>Scruple Protocol Specification — v1.0</title>
-  <meta
-    name="description"
-    content="The complete Scruple (XSL / ℈) protocol specification: frozen consensus constants, canonical wire formats, SQIsign authorisation, RandomX proof of work, LWMA difficulty, and deterministic genesis."
-  />
-</svelte:head>
+<SeoHead
+  title="Scruple Protocol Specification — v1.0"
+  description="The complete Scruple (XSL / ℈) protocol specification: frozen consensus constants, canonical wire formats, SQIsign authorisation, RandomX proof of work, LWMA difficulty, and deterministic genesis."
+  path="/spec/"
+  image="/og-spec.png"
+  imageAlt="Scruple Protocol Specification v1.0 — Frozen consensus constants, canonical wire formats, SQIsign & RandomX."
+  type="article"
+  keywords="Scruple specification, XSL consensus rules, wire format, SQIsign, RandomX, LWMA difficulty, Bech32m, deterministic genesis"
+  jsonLd={specJsonLd}
+/>
 
 <article>
   <header class="spec-head">
