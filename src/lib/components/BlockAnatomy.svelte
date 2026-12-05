@@ -64,7 +64,7 @@
   </div>
 
   <p class="foot">
-    The same 85 bytes give the block its identity — <code>BLAKE3("scruple-header-v1" || header)</code> —
+    The same 85 bytes give the block its identity (<code>BLAKE3("scruple-header-v1" || header)</code>)
     and its proof of work, as the exact input to RandomX.
   </p>
 </div>

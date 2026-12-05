@@ -1,57 +1,66 @@
 <script>
   const tabs = [
     {
-      id: 'cli',
-      label: 'Headless node',
-      caption: 'Two devnet nodes, two wallets, one SQIsign payment.',
+      id: 'mainnet',
+      label: 'Mainnet CLI',
+      caption: 'Run a headless mainnet node and solo CPU miner from the downloaded binaries.',
       commands: [
-        '# Build release binaries',
-        'cargo build --release --workspace',
+        '# 1. Create an encrypted 24-word HD wallet (write down the 24 words offline)',
+        './scruple wallet new --wallet ./mainnet-wallet.json --encrypt',
         '',
-        '# 1. Start node 1',
-        './target/release/scruple node --network devnet --data-dir ./n1 --p2p 127.0.0.1:18333 --rpc 127.0.0.1:18332',
+        '# 2. Start your mainnet node (connects automatically via DNS seeds)',
+        './scruple node --network mainnet --data-dir ./mainnet-data \\',
+        '  --p2p 0.0.0.0:18333 --rpc 127.0.0.1:18332 --prune 2000',
         '',
-        '# 2. In a second terminal, start node 2 peering with node 1',
-        './target/release/scruple node --network devnet --data-dir ./n2 --p2p 127.0.0.1:18334 --rpc 127.0.0.1:18335 --peer 127.0.0.1:18333',
+        '# 3. In a second terminal, check sync status',
+        './scruple info --data-dir ./mainnet-data --rpc 127.0.0.1:18332',
         '',
-        '# 3. Create two SQIsign wallets',
-        './target/release/scruple wallet new --wallet alice.json',
-        './target/release/scruple wallet new --wallet bob.json',
-        '',
-        '# 4. Mine 3 RandomX blocks to Alice on node 1',
-        './target/release/scruple mine --rpc 127.0.0.1:18332 --wallet alice.json --blocks 3',
-        '',
-        '# 5. Send 0.4 XSL from Alice to Bob (exact 1 gr/B fee, optional --fast-fluff for 0-conf POS)',
-        './target/release/scruple send --rpc 127.0.0.1:18332 --wallet alice.json --to <BOB_BECH32M_ADDR> --amount 0.4 --fee-rate 1 --fast-fluff',
-        '',
-        '# 6. Optional: bump a stuck fee safely (never alters recipient outputs)',
-        './target/release/scruple bump-fee --rpc 127.0.0.1:18332 --wallet alice.json --txid <TXID> --fee-rate 5',
-        '',
-        '# 7. Confirm, then check Bob’s balance on node 2',
-        './target/release/scruple mine --rpc 127.0.0.1:18332 --wallet alice.json --blocks 1',
-        './target/release/scruple balance --rpc 127.0.0.1:18335 --wallet bob.json'
+        '# 4. Start continuous solo CPU mining (full 2 GB dataset, 8 threads)',
+        './scruple mine --continuous --data-dir ./mainnet-data \\',
+        '  --rpc 127.0.0.1:18332 --wallet ./mainnet-wallet.json \\',
+        '  --threads 8 --full-mem'
       ]
     },
     {
-      id: 'gui',
-      label: 'Desktop GUI',
-      caption: 'Pure-Rust egui node, wallet and CPU solo miner. No WebKit, no Node.',
+      id: 'source',
+      label: 'Build from source',
+      caption: 'Compile both the headless node (scruple) and desktop wallet (scruple-gui) with Rust.',
       commands: [
-        '# Build and launch the desktop node + wallet + CPU solo miner',
-        'cargo run --release -p scruple-gui -- --network devnet --data-dir ./n1 --wallet ./alice.json',
+        '# Clone the repository and build release binaries',
+        'git clone https://github.com/scruple-money/scruple.git',
+        'cd scruple',
+        'cargo build --release --workspace --locked',
         '',
-        '# Optional: launch a second desktop node side-by-side and connect them',
-        'cargo run --release -p scruple-gui -- --network devnet --data-dir ./n2 --wallet ./bob.json \\',
-        '  --p2p 127.0.0.1:18334 --rpc 127.0.0.1:18335 --peer 127.0.0.1:18333',
+        '# Launch the desktop app (embedded full node + wallet + solo miner)',
+        './target/release/scruple-gui --network mainnet',
         '',
-        '# Inspect deterministic mainnet genesis & RandomX epoch-0 seed',
-        './target/release/scruple genesis --network mainnet',
-        './target/release/scruple info --rpc 127.0.0.1:18332'
+        '# Or verify the deterministic mainnet genesis block offline',
+        './target/release/scruple genesis --network mainnet'
+      ]
+    },
+    {
+      id: 'devnet',
+      label: 'Local devnet',
+      caption: 'Test mining and sending coins on your laptop with easy difficulty before touching mainnet.',
+      commands: [
+        '# Start a local devnet node',
+        './scruple node --network devnet --data-dir ./dev-n1 \\',
+        '  --p2p 127.0.0.1:18333 --rpc 127.0.0.1:18332',
+        '',
+        '# Create two test wallets and mine 3 blocks',
+        './scruple wallet new --wallet alice.json',
+        './scruple wallet new --wallet bob.json',
+        './scruple mine --data-dir ./dev-n1 --rpc 127.0.0.1:18332 --wallet alice.json --blocks 3',
+        '',
+        '# Send 0.4 XSL from Alice to Bob and confirm',
+        './scruple send --data-dir ./dev-n1 --rpc 127.0.0.1:18332 \\',
+        '  --wallet alice.json --to <BOB_BECH32M_ADDR> --amount 0.4 --fee-rate 1',
+        './scruple mine --data-dir ./dev-n1 --rpc 127.0.0.1:18332 --wallet alice.json --blocks 1'
       ]
     }
   ];
 
-  let active = $state('cli');
+  let active = $state('mainnet');
   let copied = $state(false);
 
   let tab = $derived(tabs.find((t) => t.id === active) ?? tabs[0]);
@@ -71,11 +80,11 @@
 <div class="terminal">
   <div class="chrome">
     <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <span class="title mono">scruple — devnet</span>
+    <span class="title mono">scruple cli · {tab.id}</span>
     <button class="copy mono" type="button" onclick={copy}>{copied ? 'Copied ✓' : 'Copy'}</button>
   </div>
 
-  <div class="tabbar" role="tablist" aria-label="Quickstart">
+  <div class="tabbar" role="tablist" aria-label="CLI quickstart">
     {#each tabs as t}
       <button
         type="button"
@@ -149,6 +158,7 @@
 
   .tabbar {
     display: flex;
+    flex-wrap: wrap;
     border-bottom: 1px solid rgba(243, 239, 228, 0.16);
   }
 

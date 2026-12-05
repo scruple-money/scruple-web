@@ -3,40 +3,43 @@
     <div class="top">
       <div class="brand-block">
         <img class="footer-logo" src="/scruple-logo-dark.svg" alt="Scruple" width="215" height="60" />
-        <p class="mono tag">Post-quantum · CPU-mined · Fair-launched</p>
+        <p class="mono tag">CPU-mined · Quantum-safe · Fair launch</p>
       </div>
 
       <div class="cols">
         <div>
-          <p class="mono head">Read</p>
+          <p class="mono head">Get started</p>
+          <a href="/#download">Download node &amp; wallet</a>
+          <a href="https://github.com/scruple-money/scruple/releases" target="_blank" rel="noopener noreferrer">Desktop releases <span class="arr">↗</span></a>
+          <a href="https://github.com/scruple-money/scruple-android/releases" target="_blank" rel="noopener noreferrer">Android wallet <span class="arr">↗</span></a>
+          <a href="/#cli">Command-line setup</a>
+        </div>
+        <div>
+          <p class="mono head">Learn</p>
+          <a href="/#basics">Why Scruple</a>
+          <a href="/#compare">Compare currencies</a>
+          <a href="/#economics">Inflation vs Bitcoin</a>
+          <a href="/#under-the-hood">Under the hood</a>
+        </div>
+        <div>
+          <p class="mono head">Technical docs</p>
           <a href="/whitepaper/">Whitepaper</a>
           <a href="/spec/">Protocol specification</a>
           <a href="/scruple-whitepaper.pdf">Whitepaper PDF</a>
-        </div>
-        <div>
-          <p class="mono head">Protocol</p>
-          <a href="/#thesis">Thesis</a>
-          <a href="/#economics">Economics</a>
-          <a href="/#launch">Fair launch</a>
-          <a href="/#run">Run a node</a>
-        </div>
-        <div>
-          <p class="mono head">Scruple</p>
-          <a href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">Block explorer <span class="arr">↗</span></a>
           <a href="https://docs.scruple.money" target="_blank" rel="noopener noreferrer">Documentation <span class="arr">↗</span></a>
-          <a href="https://github.com/scruple-money" target="_blank" rel="noopener noreferrer">GitHub organization <span class="arr">↗</span></a>
         </div>
         <div>
-          <p class="mono head">Status</p>
-          <p class="stat">v0.1-alpha</p>
-          <p class="stat">Mainnet candidate</p>
+          <p class="mono head">Network</p>
+          <a href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">Block explorer <span class="arr">↗</span></a>
+          <a href="https://github.com/scruple-money" target="_blank" rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
           <p class="stat">Genesis 03 Dec 2026</p>
+          <p class="stat">MIT licensed · Rust</p>
         </div>
       </div>
     </div>
 
     <div class="bottom">
-      <p>© 2026 Scruple. Experimental software — not investment advice.</p>
+      <p>© 2026 Scruple. Experimental open-source software, not investment advice.</p>
       <p class="mono">Node in Rust · Site in Svelte</p>
     </div>
   </div>
@@ -57,8 +60,8 @@
 
   .top {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: clamp(2rem, 6vw, 6rem);
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2rem, 6vw, 5rem);
     padding-bottom: clamp(2rem, 5vw, 4rem);
     border-bottom: 1px solid rgba(243, 239, 228, 0.18);
   }
@@ -94,7 +97,7 @@
   .cols a,
   .cols .stat {
     display: block;
-    font-size: 1rem;
+    font-size: 0.96rem;
     line-height: 1.7;
     color: rgba(243, 239, 228, 0.72);
     transition: color 140ms ease;
@@ -113,6 +116,7 @@
     font-size: 0.66rem;
     letter-spacing: 0.06em;
     text-transform: none;
+    color: rgba(243, 239, 228, 0.5);
   }
 
   .bottom {
@@ -130,17 +134,18 @@
     color: rgba(243, 239, 228, 0.38);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .top {
       grid-template-columns: 1fr;
     }
 
     .cols {
-      gap: 1rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.6rem;
     }
   }
 
-  @media (max-width: 620px) {
+  @media (max-width: 560px) {
     .cols {
       grid-template-columns: 1fr;
       gap: 1.6rem;

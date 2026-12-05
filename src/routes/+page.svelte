@@ -1,8 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   import ScrupleSeal from '$lib/components/ScrupleSeal.svelte';
-  import BlockAnatomy from '$lib/components/BlockAnatomy.svelte';
+  import DownloadHub from '$lib/components/DownloadHub.svelte';
   import EmissionCalculator from '$lib/components/EmissionCalculator.svelte';
+  import BlockAnatomy from '$lib/components/BlockAnatomy.svelte';
   import Terminal from '$lib/components/Terminal.svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
 
@@ -27,92 +28,144 @@
         url: 'https://scruple.money/',
         name: 'Scruple',
         description:
-          'Scruple (XSL / ℈) is a minimalist, post-quantum, CPU-mined UTXO currency with SQIsign signatures, RandomX proof of work, one scruple per block forever, and no premine.',
+          'Scruple (XSL) is quantum-safe digital cash you can mine on your laptop. Fair launch with zero premine, RandomX CPU mining, SQIsign signatures, and one coin per block forever.',
         publisher: { '@id': 'https://scruple.money/#organization' }
       }
     ]
   };
 
-  const marquee = [
-    'No premine',
-    'No ICO',
-    'No halvings',
-    'No script VM',
-    'No witness discount',
-    'No ASICs',
-    'Verify everything'
-  ];
-
   const stats = [
-    { value: '1', glyph: true, label: 'Block subsidy · forever' },
-    { value: '5 min', label: 'Target block interval' },
-    { value: '105,120', label: 'XSL emitted per year' },
-    { value: '0', label: 'Premined scruples' }
+    { value: '1', glyph: true, label: 'Mined every block, forever' },
+    { value: '5 min', label: 'Average block time' },
+    { value: 'CPU', label: 'Mine on a laptop or desktop' },
+    { value: '0', label: 'Coins premined or held back' }
   ];
 
-  const principles = [
+  const pillars = [
     {
       num: '01',
-      title: 'Small surface',
-      body: 'No scripting VM, no OP_RETURN, no witness discount. A consensus rule set you can read in an afternoon — and a second team could reimplement.'
+      title: 'Mine it on your laptop',
+      body: 'Most proof-of-work networks moved to expensive warehouse hardware years ago. Scruple uses RandomX so normal desktop and laptop processors stay competitive. Open the app, pick how many CPU threads to spare, and mine directly into your own wallet.'
     },
     {
       num: '02',
-      title: 'Quantum-resistant',
-      body: 'SQIsign Level 1 authorises every spend. 83-byte public keys, 176-byte compressed signatures, and domain-separated BLAKE3 throughout.'
+      title: 'Quantum-safe from day one',
+      body: 'Older coins rely on elliptic-curve math that large future quantum computers could break, putting existing wallets at risk. Scruple uses post-quantum SQIsign signatures starting at block one, so your coins do not depend on a stressful future migration.'
     },
     {
       num: '03',
-      title: 'Fair by construction',
-      body: 'No premine, no ICO, no author allocation. Genesis and the initial mining seed are derived deterministically with zero external protocol dependencies.'
+      title: 'A fair launch with zero premine',
+      body: 'There was no token sale, no investor round, no founder stash, and no foundation treasury. Nobody got discounted coins ahead of the public. Every spendable Scruple enters circulation through open CPU mining.'
+    }
+  ];
+
+  const comparisonRows = [
+    {
+      feature: 'How new coins are secured',
+      scruple: 'Proof of Work (CPU)',
+      btc: 'Proof of Work (ASICs)',
+      eth: 'Proof of Stake',
+      sol: 'Proof of Stake',
+      xmr: 'Proof of Work (CPU)'
+    },
+    {
+      feature: 'Mineable on a laptop',
+      scruple: 'Yes (built-in CPU miner)',
+      btc: 'No (specialized rigs)',
+      eth: 'No (staking only)',
+      sol: 'No (staking only)',
+      xmr: 'Yes (CPU mining)',
+      highlight: true
+    },
+    {
+      feature: 'Quantum-safe signatures today',
+      scruple: 'Yes (SQIsign Level 1)',
+      btc: 'Not yet (ECDSA / Schnorr)',
+      eth: 'Not yet (ECDSA / BLS)',
+      sol: 'Not yet (Ed25519)',
+      xmr: 'Not yet (Ed25519)',
+      highlight: true
+    },
+    {
+      feature: 'Fair launch (no premine / ICO)',
+      scruple: 'Yes (0% premine)',
+      btc: 'Yes (0% premine)',
+      eth: 'No (presale at launch)',
+      sol: 'No (VC & insider rounds)',
+      xmr: 'Yes (0% premine)',
+      highlight: true
+    },
+    {
+      feature: 'Supply & inflation model',
+      scruple: '1 XSL/block forever (no halvings)',
+      btc: '21M cap, halves every 4 yrs',
+      eth: 'Dynamic (staking vs burn)',
+      sol: 'Disinflationary (~1.5% floor)',
+      xmr: '0.6 XMR/block tail emission'
+    },
+    {
+      feature: 'Average block time',
+      scruple: '5 minutes',
+      btc: '~10 minutes',
+      eth: '12 seconds',
+      sol: '~0.4 seconds',
+      xmr: '~2 minutes'
+    },
+    {
+      feature: 'Main focus',
+      scruple: 'Simple, quantum-safe digital cash',
+      btc: 'Store of value, deepest liquidity',
+      eth: 'Smart contracts & DeFi',
+      sol: 'High-speed apps & trading',
+      xmr: 'Private, untraceable cash'
     }
   ];
 
   const ledgerFeatures = [
     {
-      title: '3–5 byte outpoints',
-      body: 'Outputs are referenced by chain position instead of a 36-byte txid/index pair. An order of magnitude less space per input.'
+      title: '3 to 5 byte outpoints',
+      body: 'Inputs point to an output by chain position (height, tx index, output index) instead of a 36-byte hash pair, saving space on every spend.'
     },
     {
       title: 'One signature per address',
-      body: 'Spending ten outputs from one address needs a single 260-byte authorisation (or native M-of-N multisig quorum), not ten. Post-quantum bytes, spent carefully.'
+      body: 'Spending ten outputs from the same address takes one 260-byte authorisation (or one native M-of-N multisig quorum), not ten.'
     },
     {
-      title: 'Canonical everything',
-      body: 'Strictly ascending inputs, non-decreasing outputs, sorted auth. One valid encoding — and no change-position wallet fingerprint.'
+      title: 'Canonical ordering',
+      body: 'Inputs are sorted strictly ascending, outputs non-decreasing, and auth entries sorted. Every transaction has one valid byte encoding and no change-position wallet leak.'
     },
     {
       title: 'Reorg-safe sighash',
-      body: 'Every signature binds the spent UTXO’s creating txid and full output. Zero extra bytes, no replay across a reorganisation.'
+      body: 'Every signature commits to the creating txid and full output of each spent coin, preventing replay across chain reorganisations at zero extra on-chain byte cost.'
     },
     {
       title: '0-conf safe fee bumps',
-      body: 'Ownership-proven FSS-RBF lets stuck senders bump fees without ever reducing a merchant’s output, backed by live double-spend proofs.'
+      body: 'Ownership-proven FSS-RBF lets a stuck sender bump a fee by proving ownership of their own change output without ever altering a merchant payment, backed by live double-spend proofs.'
     },
     {
       title: 'Bech32m & Dandelion++',
-      body: 'Checksummed per-network Bech32m addresses prevent typos; Dandelion++ stem relay hides source IPs with fast-fluff opt-in for POS.'
+      body: 'Per-network Bech32m addresses catch typos before signing. Dandelion++ stem relay masks your IP when broadcasting, with fast-fluff opt-in for point-of-sale payments.'
     }
   ];
 
   const built = [
-    'Rust headless node + pure-Rust egui desktop wallet',
-    'SQIsign Round-3 Level 1 single-key & native M-of-N multisig',
-    'Checksumming BIP-350 Bech32m addresses per network',
-    'RandomX PoW with automatic 2,048-block epoch rotation',
+    'Headless Rust full node (scruple) + native desktop wallet and miner (scruple-gui)',
+    'Android mobile wallet with compatible 24-word recovery phrases',
+    'SQIsign Round-3 Level 1 single-key and native M-of-N multisig (no script VM)',
+    'BIP-350 Bech32m addresses with per-network checksums',
+    'RandomX CPU proof of work with automatic 2,048-block epoch rotation',
     'Per-block integer LWMA difficulty over a 60-block window',
-    'Ownership-proven FSS-RBF fee bumps & 0-conf double-spend proofs',
-    'Headers-first P2P sync with Dandelion++ & fast-fluff POS relay',
-    'HD wallet: BIP-39 (with BYOE), Argon2id + ChaCha20-Poly1305',
-    'Cookie-authenticated JSON-RPC, --txindex & CPU solo miner',
-    'redb storage with undo logs, seen_addrs recovery & pruning'
+    'Ownership-proven FSS-RBF fee bumps and 0-conf double-spend proofs',
+    'Headers-first P2P sync, DNS seed discovery, and Dandelion++ relay',
+    'Encrypted 24-word HD wallet (Argon2id + ChaCha20-Poly1305) with coin control',
+    'Disk-backed redb storage with undo logs, --prune N, and optional --txindex'
   ];
 
   const todo = [
-    'Independent consensus and cryptography audit',
-    'Mainnet seed-node infrastructure',
-    'Reproducible release builds',
-    'A second implementation from the specification'
+    'Independent security audit of consensus and cryptography code',
+    'More community-run mainnet seed nodes and public explorers',
+    'Fully reproducible release builds across all platforms',
+    'A second independent node implementation written from the spec'
   ];
 
   onMount(() => {
@@ -126,7 +179,7 @@
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -134,11 +187,11 @@
 </script>
 
 <SeoHead
-  title="Scruple (XSL / ℈) — Money measured in grains"
-  description="Scruple (XSL / ℈) is a minimalist, post-quantum, CPU-mined UTXO currency. SQIsign signatures, RandomX proof of work, one scruple per block forever, and no premine."
+  title="Scruple (XSL) | Quantum-safe digital cash you can mine on your laptop"
+  description="Download Scruple (XSL) and start mining on your own computer. Quantum-safe SQIsign signatures from day one, fair launch with zero premine, and one coin per block forever."
   path="/"
   image="/og-image.png"
-  imageAlt="Scruple — Money measured in grains. Post-quantum, CPU-mined UTXO currency (XSL / ℈)."
+  imageAlt="Scruple (XSL) | Quantum-safe, CPU-mined digital currency with a fair launch."
   type="website"
   jsonLd={homeJsonLd}
 />
@@ -146,22 +199,23 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Scruple · XSL · ℈ · Post-quantum</p>
-      <h1>Money measured<br /><em>in grains.</em></h1>
+      <p class="eyebrow">Scruple · XSL · ℈</p>
+      <h1>Digital cash you can<br /><em>mine on your laptop.</em></h1>
       <p class="lede">
-        Scruple is a minimalist, post-quantum UTXO currency with a fixed one-scruple block subsidy
-        and a five-minute heartbeat. Mined on the computer you already own. Verified by anyone.
-        Premined by no one.
+        Scruple is open-source money designed for everyday computers. It protects your wallet against
+        future quantum computers from day one, launched with zero coins held back for founders, and
+        adds one new coin every five minutes.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="/whitepaper/">Read the whitepaper <span class="arr">↗</span></a>
-        <a class="btn btn-ghost" href="/spec/">Protocol specification</a>
+        <a class="btn" href="#download">Download &amp; start mining <span class="arr">↓</span></a>
+        <a class="btn btn-ghost" href="#compare">How it compares</a>
+        <a class="btn btn-ghost" href="/whitepaper/">Whitepaper <span class="arr">↗</span></a>
       </div>
       <div class="hero-meta mono">
-        <span>SQIsign L1</span>
-        <span>RandomX PoW</span>
-        <span>1 XSL / block</span>
-        <span>No premine</span>
+        <span>macOS, Windows, Linux &amp; Android</span>
+        <span>No ASICs</span>
+        <span>Quantum-safe</span>
+        <span>0% premine</span>
       </div>
     </div>
 
@@ -180,39 +234,36 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    {#each [0, 1] as _}
-      <div class="set">
-        {#each marquee as item}
-          <span>{item}</span><i>✳</i>
-        {/each}
-      </div>
-    {/each}
-  </div>
-</div>
-
-<section class="section" id="thesis">
+<section class="section" id="basics">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">01 / THESIS</span>
-      <h2>A small currency,<br /><em>on purpose.</em></h2>
+      <span class="num">01 / THE BASICS</span>
+      <h2>Three things that make<br /><em>Scruple different.</em></h2>
     </div>
 
-    <div class="split" data-reveal>
+    <div class="cards" data-reveal>
+      {#each pillars as p}
+        <article class="card">
+          <p class="mono card-num">{p.num}</p>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </article>
+      {/each}
+    </div>
+
+    <div class="split basics-split" data-reveal>
       <div class="prose">
         <p class="lede">
-          Most monetary protocols grow. Scruple is designed to stop.
+          Simple money should stay simple.
         </p>
         <p>
-          Every added feature is another consensus rule that must be correct forever. Scruple keeps
-          the ledger to outputs, signatures, and proof of work — and spends its complexity budget on
-          the things that actually matter: post-quantum authorisation, CPU-accessible mining, and a
-          launch that nobody got to front-run.
+          A lot of crypto projects try to become app stores, financial casinos, or governance clubs.
+          Scruple deliberately sticks to one job: holding and sending money safely without trusting a
+          bank, a company, or a developer committee.
         </p>
         <p>
-          The goal is ossification. A currency whose rules are boring enough that you can build a
-          life on them without watching a governance forum.
+          Keeping the rules small means anyone with a normal computer can download the node, verify
+          the entire history themselves, and compete fairly to mine new blocks.
         </p>
       </div>
 
@@ -221,47 +272,189 @@
         <p class="mono pos">/ˈskruːpəl/ · noun</p>
         <ol>
           <li>An apothecaries' weight of twenty grains.</li>
-          <li>A very small amount of something.</li>
-          <li>A doubt as to whether an action is right.</li>
+          <li>A very small, exact unit of measure.</li>
+          <li>A hesitation about doing something that feels wrong.</li>
         </ol>
         <p class="mono foot">1 ℈ = 1 XSL = 100,000,000 grains</p>
       </aside>
     </div>
+  </div>
+</section>
 
-    <div class="cards" data-reveal>
-      {#each principles as p}
-        <article class="card">
-          <p class="mono card-num">{p.num}</p>
-          <h3>{p.title}</h3>
-          <p>{p.body}</p>
-        </article>
-      {/each}
+<section class="section alt" id="download">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="num">02 / DOWNLOAD</span>
+      <h2>Run a node.<br /><em>Mine from home.</em></h2>
+    </div>
+
+    <div class="dl-intro" data-reveal>
+      <p class="lede">
+        The desktop app includes everything in one download: a full validating node, an encrypted
+        wallet, and a built-in CPU miner. Pick your operating system below.
+      </p>
+    </div>
+
+    <div data-reveal>
+      <DownloadHub />
+    </div>
+
+    <div class="onboarding" data-reveal>
+      <div class="ob-step">
+        <span class="mono ob-num">Step 01</span>
+        <h3>Download &amp; create a wallet</h3>
+        <p>Open Scruple, generate a new wallet, and write your 24 recovery words down on paper. Keep them offline.</p>
+      </div>
+      <div class="ob-step">
+        <span class="mono ob-num">Step 02</span>
+        <h3>Let your node sync</h3>
+        <p>The app connects to peers automatically and verifies the blockchain on your own machine in a few minutes.</p>
+      </div>
+      <div class="ob-step">
+        <span class="mono ob-num">Step 03</span>
+        <h3>Turn on CPU mining</h3>
+        <p>Choose how many CPU threads to use and toggle the miner on. Every block you find sends 1 XSL straight to your wallet.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="quantum">
+<section class="section" id="compare">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">02 / CRYPTOGRAPHY</span>
-      <h2>Post-quantum<br /><em>from block one.</em></h2>
+      <span class="num">03 / COMPARISON</span>
+      <h2>How Scruple compares<br /><em>to major currencies.</em></h2>
+    </div>
+
+    <div class="compare-intro" data-reveal>
+      <p class="lede">
+        Every cryptocurrency makes different trade-offs. Here is an honest side-by-side look at
+        Scruple alongside Bitcoin, Ethereum, Solana, and Monero.
+      </p>
+    </div>
+
+    <div class="table-wrap" data-reveal>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th class="col-scruple">Scruple (XSL)</th>
+            <th>Bitcoin (BTC)</th>
+            <th>Ethereum (ETH)</th>
+            <th>Solana (SOL)</th>
+            <th>Monero (XMR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each comparisonRows as row}
+            <tr>
+              <td><strong>{row.feature}</strong></td>
+              <td class="col-scruple" class:good={row.highlight}>{row.scruple}</td>
+              <td>{row.btc}</td>
+              <td>{row.eth}</td>
+              <td>{row.sol}</td>
+              <td>{row.xmr}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vs-cards" data-reveal>
+      <article class="vs-card">
+        <p class="mono vs-tag">Scruple vs Bitcoin</p>
+        <h3>Same cash DNA, built for 2026</h3>
+        <p>
+          Bitcoin pioneered decentralized money and has the strongest network effect in crypto. Over
+          time, though, Bitcoin mining moved to industrial ASIC farms, its elliptic-curve signatures
+          remain exposed to future quantum computers, and its halvings shrink block rewards toward
+          zero. Scruple keeps Bitcoin's clean UTXO model while solving CPU mining, quantum safety,
+          and long-term miner funding from block one.
+        </p>
+      </article>
+      <article class="vs-card">
+        <p class="mono vs-tag">Scruple vs Monero</p>
+        <h3>Shared roots, simpler ledger</h3>
+        <p>
+          Monero is Scruple's closest philosophical cousin: both launched fairly, both use RandomX so
+          ordinary CPUs can mine, and both use perpetual tail emission instead of halvings. Monero
+          focuses on hiding amounts and recipients on-chain, which brings extra complexity and
+          regulatory pushback. Scruple keeps a transparent, easily auditable ledger, adds
+          quantum-safe signatures, and uses lightweight Dandelion++ relay to protect user IPs.
+        </p>
+      </article>
+      <article class="vs-card">
+        <p class="mono vs-tag">Scruple vs Ethereum &amp; Solana</p>
+        <h3>Plain money, not an app platform</h3>
+        <p>
+          Ethereum and Solana are smart-contract platforms built for DeFi, NFTs, and high-frequency
+          trading. Both launched with large allocations to early buyers or investors and use Proof of
+          Stake, where validating depends on capital or heavy server hardware. Scruple skips smart
+          contracts on purpose so anyone can run a full node and earn coins with open CPU work.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="economics">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="num">04 / SUPPLY &amp; INFLATION</span>
+      <h2>One coin per block.<br /><em>Inflation drops every year.</em></h2>
+    </div>
+
+    <div class="econ-intro" data-reveal>
+      <p class="lede">
+        Scruple does not have a 21 million hard cap or four-year halvings. Instead, it emits a flat
+        105,120 XSL every year forever. As the total supply grows, the percentage inflation rate
+        falls steadily toward zero while miners stay paid indefinitely.
+      </p>
+      <p class="mono econ-note">Drag the slider to compare Scruple and Bitcoin at the same network age.</p>
+    </div>
+
+    <div data-reveal>
+      <EmissionCalculator />
+    </div>
+  </div>
+</section>
+
+<div class="deep-banner">
+  <div class="container deep-inner">
+    <p class="mono deep-label">Going deeper · Technical overview</p>
+    <p class="deep-text">
+      Want to see how the cryptography, RandomX epochs, and binary block format work? Keep scrolling,
+      or jump straight into the
+      <a class="text-link" href="/whitepaper/">whitepaper</a> and
+      <a class="text-link" href="/spec/">protocol specification</a>.
+    </p>
+  </div>
+</div>
+
+<section class="section alt" id="under-the-hood">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="num">05 / CRYPTOGRAPHY &amp; MINING</span>
+      <h2>Post-quantum math.<br /><em>CPU-first proof of work.</em></h2>
     </div>
 
     <div class="split wide" data-reveal>
       <div class="prose">
+        <p class="mono sub-kicker">Post-quantum signatures (SQIsign + BLAKE3)</p>
         <p class="lede">
-          Shor's algorithm breaks the signature schemes most cryptocurrencies rely on. Scruple
-          doesn't inherit that exposure.
+          Shor's algorithm breaks the elliptic-curve signatures (ECDSA, Schnorr, Ed25519) used by
+          almost every major blockchain today.
         </p>
         <p>
-          Every spend is authorised by <strong>SQIsign Round-3 Level 1</strong>, whose security rests on
-          isogeny problems between supersingular elliptic curves rather than discrete logarithms.
-          Larger signatures are the honest price of that guarantee.
+          Scruple authorises every spend with <strong>SQIsign Round-3 Level 1</strong>, whose
+          security rests on isogeny problems between supersingular elliptic curves rather than
+          discrete logarithms. All consensus hashing uses domain-separated <strong>BLAKE3</strong>.
         </p>
         <p>
-          SQIsign is not strongly unforgeable, so Scruple excludes signatures from the transaction
-          identifier entirely. The <code>txid</code> commits to the body; the <code>wtxid</code> commits to
-          signatures; the block header commits to both. Malleability has nowhere to live.
+          Because SQIsign signatures are not strongly unforgeable, Scruple excludes signatures from
+          the transaction ID entirely. The <code>txid</code> hashes only the transaction body, the
+          <code>wtxid</code> covers the signatures, and the block header commits to both via a dual
+          Merkle root so malleability is impossible.
         </p>
       </div>
 
@@ -275,75 +468,70 @@
     <div class="table-wrap" data-reveal>
       <table>
         <thead>
-          <tr><th>Property</th><th>ECDSA · secp256k1</th><th>SQIsign Level 1</th></tr>
+          <tr><th>Cryptographic property</th><th>ECDSA (secp256k1)</th><th>Scruple (SQIsign Level 1)</th></tr>
         </thead>
         <tbody>
-          <tr><td>Public key</td><td>33 bytes</td><td>83 bytes</td></tr>
-          <tr><td>Signature</td><td>~71 bytes</td><td>176 bytes compressed</td></tr>
-          <tr><td>Security assumption</td><td>Elliptic-curve discrete log</td><td>Supersingular isogeny problems</td></tr>
-          <tr><td>Shor's algorithm</td><td class="bad">Broken</td><td class="good">Not applicable</td></tr>
-          <tr><td>Per-input cost in Scruple</td><td>—</td><td>260 B per unique v1 address (native v2 M-of-N multisig supported)</td></tr>
+          <tr><td>Public key size</td><td>33 bytes</td><td>83 bytes</td></tr>
+          <tr><td>Signature size</td><td>~71 bytes</td><td>176 bytes compressed</td></tr>
+          <tr><td>Hardness assumption</td><td>Elliptic-curve discrete log</td><td>Supersingular isogeny problems</td></tr>
+          <tr><td>Vulnerable to Shor's algorithm</td><td class="bad">Yes</td><td class="good">No</td></tr>
+          <tr><td>Cost per spend in Scruple</td><td>N/A</td><td>260 B per unique v1 address (native v2 M-of-N multisig supported)</td></tr>
         </tbody>
       </table>
     </div>
-  </div>
-</section>
 
-<section class="section" id="mining">
-  <div class="container">
-    <div class="sec-head" data-reveal>
-      <span class="num">03 / PROOF OF WORK</span>
-      <h2>Mined on the machine<br /><em>you already own.</em></h2>
-    </div>
+    <div class="tech-divider"></div>
 
-    <div class="split" data-reveal>
+    <div class="split" data-reveal id="mining">
       <div class="prose">
+        <p class="mono sub-kicker">CPU mining &amp; difficulty (RandomX + LWMA)</p>
         <p class="lede">
-          RandomX keeps proof of work on general-purpose CPUs — random code execution, large working
-          sets, and cache-sensitive memory access.
+          RandomX executes randomly generated programs across cache-sensitive memory, making
+          general-purpose CPUs the natural hardware for mining.
         </p>
         <p>
-          The mining key rotates automatically every 2,048 blocks with a 64-block lag, read from the
-          candidate block's own ancestry. No contentious algorithm swaps. No proof-of-work hard forks.
-          Just a deterministic schedule that every node can compute independently.
+          The RandomX key rotates automatically every 2,048 blocks (roughly 7.1 days) with a
+          64-block stabilization lag, derived directly from each block's own ancestry. Difficulty
+          retargets every block using an exact integer 60-block LWMA algorithm so sudden hashrate
+          changes do not stall the network.
         </p>
         <p>
-          Validators stay light. Miners who want more hashrate opt into a bigger dataset — never into
-          different consensus rules.
+          Validating nodes run in light mode (~256 MB RAM). Solo miners opt into the 2 GB shared
+          dataset for roughly 10x the hashrate using the exact same consensus rules.
         </p>
       </div>
 
       <div class="mine-stats">
         <div><p class="n">2,048</p><p class="mono">blocks per RandomX epoch (~7.1 days)</p></div>
-        <div><p class="n">64</p><p class="mono">block stabilisation lag</p></div>
-        <div><p class="n">256 MB</p><p class="mono">light mode · every validator</p></div>
-        <div><p class="n">2 GB</p><p class="mono">full mode · ~10× solo hashrate</p></div>
+        <div><p class="n">64</p><p class="mono">block stabilization lag</p></div>
+        <div><p class="n">256 MB</p><p class="mono">light mode for validators</p></div>
+        <div><p class="n">2 GB</p><p class="mono">full mode (~10x solo hashrate)</p></div>
       </div>
     </div>
 
     <div class="epochs" data-reveal>
       <div class="epoch">
-        <p class="mono">Heights 1 – 2111</p>
+        <p class="mono">Heights 1 to 2111</p>
         <p class="seed">seed = genesis_randomx_seed</p>
       </div>
       <div class="epoch">
-        <p class="mono">Epoch 1 · from 2048 + 64</p>
+        <p class="mono">Epoch 1 (from 2048 + 64)</p>
         <p class="seed">seed = ancestor_hash(2048)</p>
       </div>
       <div class="epoch">
-        <p class="mono">Epoch 2</p>
+        <p class="mono">Epoch 2 (from 4096 + 64)</p>
         <p class="seed">seed = ancestor_hash(4096)</p>
       </div>
-      <p class="mono epoch-note">Seed is looked up along each candidate header's own ancestry → forks agree without coordination.</p>
+      <p class="mono epoch-note">Seeds are derived from each candidate header's own ancestry, so forks stay deterministic without hard forks.</p>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="ledger">
+<section class="section" id="ledger">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">04 / THE LEDGER</span>
-      <h2>Nothing wasted.<br /><em>Nothing hidden.</em></h2>
+      <span class="num">06 / THE LEDGER</span>
+      <h2>Minimal protocol,<br /><em>compact on disk.</em></h2>
     </div>
 
     <div class="ledger-grid" data-reveal>
@@ -360,130 +548,48 @@
   </div>
 </section>
 
-<section class="section dark" id="economics">
+<section class="section alt" id="cli">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">05 / ECONOMICS</span>
-      <h2>One scruple per block.<br /><em>Forever.</em></h2>
-    </div>
-
-    <div class="econ-intro" data-reveal>
-      <p class="lede">
-        No halvings. No terminal supply cap. No premine. Scruple emits 105,120 XSL per year and pays
-        for its own security indefinitely, instead of scheduling a revenue shock every four years.
-      </p>
-      <p class="mono econ-note">Scarcity is a rate, not a number. This project makes no price promises.</p>
-    </div>
-
-    <div data-reveal>
-      <EmissionCalculator />
-    </div>
-  </div>
-</section>
-
-<section class="section" id="launch">
-  <div class="container">
-    <div class="sec-head" data-reveal>
-      <span class="num">06 / FAIR LAUNCH</span>
-      <h2>No premine.<br /><em>Zero dependencies.</em></h2>
-    </div>
-
-    <div class="launch-grid" data-reveal>
-      <div class="steps">
-        <article>
-          <span class="step-num mono">01</span>
-          <div>
-            <h3>Zero special allocation</h3>
-            <p>
-              No premine, no ICO, no foundation treasury, and no author allocation. Every spendable
-              coin in the supply enters through open RandomX mining starting at Block 1.
-            </p>
-          </div>
-        </article>
-        <article>
-          <span class="step-num mono">02</span>
-          <div>
-            <h3>Deterministic genesis</h3>
-            <p>
-              Each network (<code>mainnet</code>, <code>testnet</code>, <code>devnet</code>) derives
-              its Height-0 unspendable burn block and epoch-zero RandomX seed directly from its
-              network seed and genesis timestamp via domain-separated BLAKE3.
-            </p>
-          </div>
-        </article>
-        <article>
-          <span class="step-num mono">03</span>
-          <div>
-            <h3>No external protocol risk</h3>
-            <p>
-              Genesis does not depend on third-party relays, external blockchains, or off-chain
-              proofs that could disappear over decades. Verification stays completely self-contained.
-            </p>
-          </div>
-        </article>
-        <article>
-          <span class="step-num mono">04</span>
-          <div>
-            <h3>Anyone can check</h3>
-            <p>
-              Recompute any network's genesis hash and epoch-zero RandomX seed offline in a single
-              command, then compare bit-for-bit against your running node.
-            </p>
-          </div>
-        </article>
-      </div>
-
-      <aside class="receipt">
-        <div class="stamp" aria-hidden="true">No premine</div>
-        <p class="mono receipt-head">Genesis inspection</p>
-        <dl>
-          <div><dt class="mono">Network</dt><dd>mainnet</dd></div>
-          <div><dt class="mono">Genesis timestamp</dt><dd>2026-12-03 00:00:00 UTC</dd></div>
-          <div><dt class="mono">Genesis seed</dt><dd>scruple-mainnet-genesis-v1</dd></div>
-          <div><dt class="mono">Epoch-0 seed</dt><dd>BLAKE3("scruple-rx-genesis" || seed || ts)</dd></div>
-        </dl>
-        <pre><code>scruple genesis --network mainnet
-
-# compare with your node
-scruple info --rpc 127.0.0.1:18332</code></pre>
-        <p class="receipt-foot">
-          Confirm <code>genesis_hash</code> and <code>randomx_epoch0_seed</code> match bit-for-bit,
-          then check Block 1's parent and proof of work.
-        </p>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="run">
-  <div class="container">
-    <div class="sec-head" data-reveal>
-      <span class="num">07 / RUN IT</span>
-      <h2>Your node.<br /><em>Your rules.</em></h2>
+      <span class="num">07 / CLI &amp; VERIFICATION</span>
+      <h2>Run headless.<br /><em>Verify everything.</em></h2>
     </div>
 
     <div class="run-grid" data-reveal>
       <div class="run-copy">
         <p class="lede">
-          A headless node, a desktop wallet, and a CPU solo miner — all Rust, all auditable, no web
-          stack required.
+          Prefer a server or terminal? The standalone Rust binary runs a full node, wallet, and
+          multi-threaded solo miner with zero GUI dependencies.
         </p>
+
+        <aside class="receipt">
+          <div class="stamp" aria-hidden="true">No premine</div>
+          <p class="mono receipt-head">Deterministic genesis check</p>
+          <dl>
+            <div><dt class="mono">Network</dt><dd>mainnet</dd></div>
+            <div><dt class="mono">Genesis time</dt><dd>2026-12-03 00:00:00 UTC</dd></div>
+            <div><dt class="mono">Genesis seed</dt><dd>scruple-mainnet-genesis-v1</dd></div>
+            <div><dt class="mono">Epoch-0 seed</dt><dd>BLAKE3("scruple-rx-genesis" || seed || ts)</dd></div>
+          </dl>
+          <p class="receipt-foot">
+            Run <code>scruple genesis --network mainnet</code> offline and compare
+            <code>genesis_hash</code> and <code>randomx_epoch0_seed</code> against your live node
+            with <code>scruple info</code>.
+          </p>
+        </aside>
+
         <ul class="reqs">
-          <li><span class="mono">Build</span> Rust toolchain, cargo workspace</li>
           <li><span class="mono">Validate</span> RandomX light mode, ~256 MB RAM</li>
-          <li><span class="mono">Mine</span> optional 2 GB shared dataset, N threads</li>
-          <li><span class="mono">Store</span> redb chain state, optional <code>--prune N</code></li>
-          <li><span class="mono">Recover</span> 24-word BIP-39 mnemonic, gap-limit rescan</li>
+          <li><span class="mono">Mine</span> Optional 2 GB shared dataset, N threads</li>
+          <li><span class="mono">Store</span> Embedded redb database, optional <code>--prune N</code></li>
+          <li><span class="mono">Recover</span> Standard 24-word BIP-39 phrase, gap-limit rescan</li>
         </ul>
+
         <p class="small">
-          Devnet uses the same five-minute rules with easy difficulty, so you can mine, spend, and
-          reorganise on a laptop before any value is at stake.
-        </p>
-        <p class="small">
-          New here? Follow the
-          <a class="text-link" href="https://docs.scruple.money/getting-started.html" target="_blank" rel="noopener noreferrer">getting-started guide</a>
-          or watch the chain on the
-          <a class="text-link" href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">block explorer</a>.
+          Watch live blocks on
+          <a class="text-link" href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">explorer.scruple.money</a>
+          or browse full guides at
+          <a class="text-link" href="https://docs.scruple.money" target="_blank" rel="noopener noreferrer">docs.scruple.money</a>.
         </p>
       </div>
       <Terminal />
@@ -494,13 +600,13 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 <section class="section" id="status">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">08 / STATUS</span>
-      <h2>Frozen rules.<br /><em>Alpha software.</em></h2>
+      <span class="num">08 / PROJECT STATUS</span>
+      <h2>Working software.<br /><em>Early days.</em></h2>
     </div>
 
     <div class="status-grid" data-reveal>
       <div class="status-col">
-        <p class="mono status-head">In the reference node</p>
+        <p class="mono status-head">Built and ready to run today</p>
         <ul>
           {#each built as item}
             <li>{item}</li>
@@ -508,22 +614,19 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
         </ul>
       </div>
       <div class="status-col">
-        <p class="mono status-head">Before a confident mainnet</p>
+        <p class="mono status-head">Still ahead</p>
         <ul class="pending">
           {#each todo as item}
             <li>{item}</li>
           {/each}
         </ul>
         <p class="small status-note">
-          Version 0.1-alpha. Consensus constants are frozen as a mainnet candidate; the implementation
-          is not yet production-hardened. Nothing on this site is investment advice.
+          Scruple is early open-source software (v0.1-alpha). Consensus constants are frozen as a
+          mainnet candidate, while the node and wallet continue to be hardened and reviewed.
+          Only mine or hold what you are comfortable experimenting with.
         </p>
       </div>
     </div>
-    <p class="small status-links" data-reveal>
-      Live chain: <a class="text-link" href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">explorer.scruple.money</a>
-      · Guides: <a class="text-link" href="https://docs.scruple.money" target="_blank" rel="noopener noreferrer">docs.scruple.money</a>
-    </p>
   </div>
 </section>
 
@@ -531,14 +634,16 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   <div class="container cta-inner" data-reveal>
     <span class="cta-glyph" aria-hidden="true">℈</span>
     <div>
-      <p class="eyebrow">Read the design</p>
-      <h2>Weigh it yourself.</h2>
+      <p class="eyebrow">Ready to try it?</p>
+      <h2>Start mining, or read the math.</h2>
       <p class="lede">
-        The whitepaper explains the reasoning. The specification is the reasoning.
+        Grab the release for your computer to join the network, or open the whitepaper for the full
+        cryptographic and protocol details.
       </p>
       <div class="cta-actions">
-        <a class="btn" href="/whitepaper/">Whitepaper <span class="arr">↗</span></a>
-        <a class="btn btn-ghost" href="/spec/">Specification</a>
+        <a class="btn" href="#download">Download Scruple <span class="arr">↑</span></a>
+        <a class="btn btn-ghost" href="/whitepaper/">Whitepaper <span class="arr">↗</span></a>
+        <a class="btn btn-ghost" href="/spec/">Protocol spec</a>
         <a class="btn btn-ghost" href="/scruple-whitepaper.pdf">PDF <span class="arr">↓</span></a>
       </div>
     </div>
@@ -548,8 +653,8 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 <style>
   [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(16px);
+    transition: opacity 650ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   :global([data-reveal].visible) {
@@ -559,7 +664,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .hero {
     position: relative;
-    padding-top: clamp(2rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 5.5vw, 4.6rem);
     overflow: hidden;
   }
 
@@ -569,23 +674,23 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     inset: 0;
     background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
     background-size: calc(100% / 12) 100%;
-    opacity: 0.45;
+    opacity: 0.42;
     pointer-events: none;
   }
 
   .hero-grid {
     position: relative;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: clamp(1.5rem, 4vw, 4rem);
     align-items: center;
   }
 
   h1 {
-    font-size: clamp(3.6rem, 8.4vw, 8.2rem);
-    line-height: 0.88;
-    margin: 1.6rem 0 1.5rem;
-    letter-spacing: -0.03em;
+    font-size: clamp(3.3rem, 7.6vw, 7.4rem);
+    line-height: 0.9;
+    margin: 1.4rem 0 1.4rem;
+    letter-spacing: -0.028em;
   }
 
   h1 em {
@@ -594,7 +699,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .hero-copy .lede {
-    max-width: 46ch;
+    max-width: 50ch;
   }
 
   .hero-actions {
@@ -607,8 +712,8 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   .hero-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.2rem;
-    margin-top: 1.6rem;
+    gap: 0.45rem 1.15rem;
+    margin-top: 1.5rem;
     color: var(--muted);
   }
 
@@ -618,20 +723,20 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .hero-seal {
-    max-width: 460px;
+    max-width: 440px;
     width: 100%;
     justify-self: end;
-    animation: rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero-copy {
-    animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(20px);
     }
     to {
       opacity: 1;
@@ -643,13 +748,13 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(2rem, 4.5vw, 3.8rem);
     border-top: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line-strong);
   }
 
   .stat {
-    padding: 1.4rem 1.2rem 1.4rem 0;
+    padding: 1.35rem 1.2rem 1.35rem 0;
     border-right: 1px solid var(--line);
   }
 
@@ -663,11 +768,11 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .value {
     font-family: var(--display);
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-size: clamp(2.2rem, 3.8vw, 3.3rem);
     line-height: 1;
     display: flex;
     align-items: baseline;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .value-glyph {
@@ -676,53 +781,12 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .label {
-    margin-top: 0.6rem;
+    margin-top: 0.55rem;
     color: var(--muted);
   }
 
-  .marquee {
-    background: var(--ink);
-    color: var(--paper-hi);
-    overflow: hidden;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  .track {
-    display: flex;
-    width: max-content;
-    animation: scroll 46s linear infinite;
-  }
-
-  .set {
-    display: flex;
-    align-items: center;
-    gap: 2.2rem;
-    padding-right: 2.2rem;
-    white-space: nowrap;
-  }
-
-  .set span {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .set i {
-    color: var(--rust);
-    font-style: normal;
-    font-size: 0.8rem;
-  }
-
-  @keyframes scroll {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
   .section {
-    padding: clamp(3.5rem, 8vw, 7rem) 0;
+    padding: clamp(3.5rem, 7.5vw, 6.5rem) 0;
   }
 
   .alt {
@@ -732,7 +796,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .sec-head {
-    margin-bottom: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: clamp(1.8rem, 3.8vw, 3rem);
     flex-wrap: wrap;
   }
 
@@ -747,8 +811,12 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     grid-template-columns: 1.25fr 0.75fr;
   }
 
+  .basics-split {
+    margin-top: clamp(2.2rem, 4.5vw, 3.8rem);
+  }
+
   .prose p {
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.05rem;
     max-width: 58ch;
     color: var(--ink-2);
   }
@@ -765,6 +833,11 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     padding: 0.05em 0.25em;
   }
 
+  .sub-kicker {
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+  }
+
   .definition {
     border: 1px solid var(--line-strong);
     background: var(--paper-hi);
@@ -774,13 +847,13 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .word {
     font-family: var(--display);
-    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-size: clamp(2.5rem, 4.6vw, 3.8rem);
     line-height: 1;
   }
 
   .pos {
     color: var(--rust);
-    margin: 0.6rem 0 1.2rem;
+    margin: 0.55rem 0 1.1rem;
   }
 
   .definition ol {
@@ -790,7 +863,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .definition li {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
     line-height: 1.45;
   }
 
@@ -801,8 +874,8 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .definition .foot {
-    margin-top: 1.4rem;
-    padding-top: 1rem;
+    margin-top: 1.3rem;
+    padding-top: 0.95rem;
     border-top: 1px solid var(--line);
     color: var(--muted);
   }
@@ -811,15 +884,14 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
-    margin-top: clamp(2rem, 4vw, 3.5rem);
     border: 1px solid var(--line-strong);
   }
 
   .card {
-    padding: clamp(1.2rem, 2.5vw, 2rem);
+    padding: clamp(1.3rem, 2.6vw, 2.1rem);
     border-right: 1px solid var(--line-strong);
     background: var(--paper-hi);
-    transition: background 200ms ease;
+    transition: background 180ms ease;
   }
 
   .card:last-child {
@@ -832,7 +904,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .card-num {
     color: var(--rust);
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.2rem;
   }
 
   .card h3 {
@@ -843,7 +915,181 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   .card p {
     color: var(--ink-2);
     font-size: 0.98rem;
-    line-height: 1.55;
+    line-height: 1.56;
+  }
+
+  .dl-intro,
+  .compare-intro {
+    max-width: 62ch;
+    margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+  }
+
+  .onboarding {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 2.2rem;
+    margin-top: clamp(2rem, 3.8vw, 3rem);
+    padding-top: clamp(1.5rem, 3vw, 2.2rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .ob-num {
+    display: block;
+    color: var(--rust);
+    margin-bottom: 0.45rem;
+  }
+
+  .ob-step h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .ob-step p {
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.52;
+  }
+
+  .table-wrap {
+    margin-top: clamp(1.6rem, 3vw, 2.4rem);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--paper-hi);
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    text-align: left;
+    background: var(--ink);
+    color: var(--paper-hi);
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--ink);
+  }
+
+  td {
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+
+  td:first-child {
+    color: var(--ink);
+  }
+
+  .compare-table th.col-scruple {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .compare-table td.col-scruple {
+    background: rgba(168, 58, 30, 0.055);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .bad {
+    color: var(--rust);
+  }
+
+  .good {
+    color: var(--olive);
+    font-weight: 600;
+  }
+
+  .vs-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin-top: clamp(2rem, 3.8vw, 3rem);
+  }
+
+  .vs-card {
+    border-top: 2px solid var(--line-strong);
+    padding-top: 1.15rem;
+  }
+
+  .vs-tag {
+    color: var(--rust);
+    margin-bottom: 0.45rem;
+  }
+
+  .vs-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .vs-card p {
+    font-size: 0.94rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+  }
+
+  .dark {
+    background: var(--ink);
+    color: var(--paper-lo);
+  }
+
+  .dark .sec-head {
+    border-top-color: rgba(243, 239, 228, 0.4);
+  }
+
+  .dark .sec-head h2 {
+    color: var(--paper-hi);
+  }
+
+  .dark .lede {
+    color: rgba(243, 239, 228, 0.82);
+  }
+
+  .econ-intro {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem);
+  }
+
+  .econ-intro .lede {
+    max-width: 60ch;
+  }
+
+  .econ-note {
+    color: var(--rust);
+    max-width: 28ch;
+    line-height: 1.7;
+  }
+
+  .deep-banner {
+    background: var(--paper-lo);
+    border-top: 1px solid var(--line-strong);
+    padding: 1.4rem 0;
+  }
+
+  .deep-inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+  }
+
+  .deep-label {
+    color: var(--rust);
+  }
+
+  .deep-text {
+    font-size: 0.94rem;
+    color: var(--ink-2);
   }
 
   .sig-stats {
@@ -862,7 +1108,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .sig-stats .n {
     font-family: var(--display);
-    font-size: clamp(3rem, 5vw, 4.4rem);
+    font-size: clamp(2.8rem, 4.8vw, 4.2rem);
     line-height: 0.9;
     color: var(--rust);
     min-width: 3.2ch;
@@ -872,45 +1118,10 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     color: var(--ink-2);
   }
 
-  .table-wrap {
-    margin-top: clamp(2rem, 4vw, 3rem);
-    overflow-x: auto;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  th {
-    font-family: var(--mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-align: left;
-    background: var(--ink);
-    color: var(--paper-hi);
-    padding: 0.8rem 1rem;
-  }
-
-  td {
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--line);
-    color: var(--ink-2);
-  }
-
-  td:first-child {
-    color: var(--ink);
-  }
-
-  .bad {
-    color: var(--rust);
-  }
-
-  .good {
-    color: var(--olive);
-    font-weight: 600;
+  .tech-divider {
+    height: 1px;
+    background: var(--line-strong);
+    margin: clamp(2.8rem, 5vw, 4.2rem) 0;
   }
 
   .mine-stats {
@@ -932,18 +1143,18 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .mine-stats .n {
     font-family: var(--display);
-    font-size: 2.4rem;
+    font-size: 2.3rem;
     line-height: 1;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
   }
 
   .mine-stats .mono {
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   .epochs {
-    margin-top: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border: 1px solid var(--line-strong);
@@ -951,13 +1162,17 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .epoch {
-    padding: 1.2rem;
+    padding: 1.15rem;
     border-right: 1px solid var(--line);
+  }
+
+  .epoch:nth-child(3) {
+    border-right: 0;
   }
 
   .epoch .mono {
     color: var(--rust);
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
   }
 
   .seed {
@@ -970,7 +1185,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   .epoch-note {
     grid-column: 1 / -1;
     border-top: 1px solid var(--line);
-    padding: 0.9rem 1.2rem;
+    padding: 0.9rem 1.15rem;
     color: var(--muted);
   }
 
@@ -1004,115 +1219,56 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     padding-top: 0.9rem;
   }
 
-  .dark {
-    background: var(--ink);
-    color: var(--paper-lo);
-  }
-
-  .dark .sec-head {
-    border-top-color: rgba(243, 239, 228, 0.4);
-  }
-
-  .dark .sec-head h2 {
-    color: var(--paper-hi);
-  }
-
-  .dark .lede {
-    color: rgba(243, 239, 228, 0.82);
-  }
-
-  .econ-intro {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
-  }
-
-  .econ-intro .lede {
-    max-width: 60ch;
-  }
-
-  .econ-note {
-    color: var(--rust);
-    max-width: 24ch;
-    line-height: 1.8;
-  }
-
-  .launch-grid {
+  .run-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
     align-items: start;
   }
 
-  .steps article {
-    display: flex;
-    gap: 1.2rem;
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .steps article:first-child {
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .step-num {
-    color: var(--rust);
-    padding-top: 0.4rem;
-  }
-
-  .steps h3 {
-    font-size: 1.7rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .steps p {
-    color: var(--ink-2);
-    font-size: 0.98rem;
-    line-height: 1.55;
-    max-width: 54ch;
+  .run-grid > :global(.terminal) {
+    min-width: 0;
   }
 
   .receipt {
     position: relative;
+    margin-top: 1.6rem;
     border: 1px solid var(--line-strong);
     background: var(--paper-hi);
-    padding: clamp(1.2rem, 3vw, 1.8rem);
-    box-shadow: 8px 8px 0 rgba(23, 20, 13, 0.06);
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    box-shadow: 7px 7px 0 rgba(23, 20, 13, 0.06);
   }
 
   .stamp {
     position: absolute;
-    top: -22px;
-    right: 18px;
-    transform: rotate(-8deg);
+    top: -18px;
+    right: 16px;
+    transform: rotate(-6deg);
     border: 2px solid var(--rust);
     color: var(--rust);
     font-family: var(--mono);
-    font-size: 0.7rem;
+    font-size: 0.64rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 0.45rem 0.7rem;
+    padding: 0.35rem 0.6rem;
     background: var(--paper-hi);
   }
 
   .receipt-head {
     color: var(--rust);
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.9rem;
   }
 
   .receipt dl {
-    margin: 0 0 1.2rem;
+    margin: 0 0 0.95rem;
   }
 
   .receipt dl > div {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.55rem 0;
+    padding: 0.45rem 0;
     border-bottom: 1px dashed var(--line-strong);
   }
 
@@ -1123,26 +1279,13 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   .receipt dd {
     margin: 0;
     font-family: var(--mono);
-    font-size: 0.72rem;
-    text-align: right;
-  }
-
-  .receipt pre {
-    background: var(--ink);
-    color: var(--paper-lo);
-    padding: 1rem;
-    overflow-x: auto;
-  }
-
-  .receipt code {
-    font-family: var(--mono);
     font-size: 0.7rem;
-    line-height: 1.7;
+    text-align: right;
+    overflow-wrap: anywhere;
   }
 
   .receipt-foot {
-    margin-top: 1rem;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--muted);
     line-height: 1.5;
   }
@@ -1153,28 +1296,17 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     color: var(--rust-deep);
   }
 
-  .run-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: start;
-  }
-
-  .run-grid > :global(.terminal) {
-    min-width: 0;
-  }
-
   .reqs {
     list-style: none;
     padding: 0;
-    margin: 1.6rem 0;
+    margin: 1.6rem 0 1.2rem;
     border-top: 1px solid var(--line-strong);
   }
 
   .reqs li {
-    padding: 0.75rem 0;
+    padding: 0.7rem 0;
     border-bottom: 1px solid var(--line);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     color: var(--ink-2);
   }
 
@@ -1186,7 +1318,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .reqs code {
     font-family: var(--mono);
-    font-size: 0.85em;
+    font-size: 0.84em;
   }
 
   .status-grid {
@@ -1213,7 +1345,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     position: relative;
     border-bottom: 1px solid var(--line);
     color: var(--ink-2);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     line-height: 1.45;
   }
 
@@ -1231,12 +1363,8 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .status-note {
-    margin-top: 1.4rem;
-    max-width: 46ch;
-  }
-
-  .status-links {
-    margin-top: 1.8rem;
+    margin-top: 1.35rem;
+    max-width: 48ch;
   }
 
   .text-link {
@@ -1251,7 +1379,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
   }
 
   .cta {
-    padding: clamp(3rem, 7vw, 6rem) 0;
+    padding: clamp(3rem, 7vw, 5.8rem) 0;
     border-top: 1px solid var(--line-strong);
     background: rgba(168, 58, 30, 0.045);
   }
@@ -1264,21 +1392,21 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
 
   .cta-glyph {
     font-family: var(--glyph);
-    font-size: clamp(6rem, 14vw, 12rem);
+    font-size: clamp(6rem, 13vw, 11rem);
     line-height: 0.85;
     color: var(--rust);
   }
 
   .cta h2 {
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    margin: 0.8rem 0 1rem;
+    font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+    margin: 0.75rem 0 0.95rem;
   }
 
   .cta-actions {
     display: flex;
     gap: 0.7rem;
     flex-wrap: wrap;
-    margin-top: 1.6rem;
+    margin-top: 1.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1294,7 +1422,7 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     }
 
     .hero-seal {
-      max-width: 380px;
+      max-width: 360px;
       justify-self: start;
       margin-top: 1rem;
     }
@@ -1302,8 +1430,11 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     .split,
     .split.wide,
     .ledger-grid,
-    .launch-grid,
     .run-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-cards {
       grid-template-columns: 1fr;
     }
 
@@ -1312,20 +1443,9 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     }
   }
 
-  @media (max-width: 760px) {
-    .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .stat:nth-child(2) {
-      border-right: 0;
-    }
-
-    .stat:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--line);
-    }
-
+  @media (max-width: 820px) {
     .cards,
+    .onboarding,
     .epochs,
     .status-grid {
       grid-template-columns: 1fr;
@@ -1340,6 +1460,20 @@ scruple info --rpc 127.0.0.1:18332</code></pre>
     .card:last-child,
     .epoch:nth-child(3) {
       border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat:nth-child(2) {
+      border-right: 0;
+    }
+
+    .stat:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
     }
 
     .features {

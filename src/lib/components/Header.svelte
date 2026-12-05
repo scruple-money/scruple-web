@@ -4,13 +4,13 @@
   let open = $state(false);
 
   const links = [
+    { href: '/#download', label: 'Download' },
+    { href: '/#compare', label: 'Compare' },
+    { href: '/#economics', label: 'Inflation' },
     { href: '/whitepaper/', label: 'Whitepaper' },
-    { href: '/spec/', label: 'Specification' },
+    { href: '/spec/', label: 'Spec' },
     { href: 'https://explorer.scruple.money', label: 'Explorer', external: true },
-    { href: 'https://docs.scruple.money', label: 'Docs', external: true },
-    { href: '/#thesis', label: 'Thesis' },
-    { href: '/#economics', label: 'Economics' },
-    { href: '/#launch', label: 'Fair launch' }
+    { href: 'https://docs.scruple.money', label: 'Docs', external: true }
   ];
 
   let path = $derived(page.url.pathname);
@@ -40,7 +40,7 @@
     </nav>
 
     <div class="actions">
-      <a class="btn btn-sm" href="/whitepaper/">Read the paper <span class="arr">↗</span></a>
+      <a class="btn btn-sm" href="/#download">Start mining <span class="arr">↓</span></a>
       <button
         class="menu-btn"
         type="button"
@@ -70,8 +70,8 @@
         {/each}
       </nav>
       <div class="mobile-foot">
-        <p class="mono">Post-quantum · CPU-mined · No premine</p>
-        <a class="btn" href="/whitepaper/" onclick={close}>Read the whitepaper <span class="arr">↗</span></a>
+        <p class="mono">CPU-mined · Quantum-safe · Fair launch</p>
+        <a class="btn" href="/#download" onclick={close}>Download &amp; start mining <span class="arr">↓</span></a>
       </div>
     </div>
   {/if}
