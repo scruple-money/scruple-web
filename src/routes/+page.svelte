@@ -187,12 +187,13 @@
 </script>
 
 <SeoHead
-  title="Scruple (XSL) | Quantum-safe digital cash you can mine on your laptop"
-  description="Download Scruple (XSL) and start mining on your own computer. Quantum-safe SQIsign signatures from day one, fair launch with zero premine, and one coin per block forever."
+  title="Scruple (XSL) - Digital cash you can mine on your laptop"
+  description="Quantum-safe digital money you can mine on your laptop or desktop. Fair launch with zero premine and 1 XSL per block forever. Download for macOS, Windows, Linux, or Android."
   path="/"
-  image="/og-image.png"
-  imageAlt="Scruple (XSL) | Quantum-safe, CPU-mined digital currency with a fair launch."
+  image="/og-image.png?v=2"
+  imageAlt="Scruple (XSL) - Digital cash you can mine on your laptop. Quantum-safe, CPU-mined, zero premine."
   type="website"
+  keywords="Scruple, XSL, mine crypto on laptop, CPU-mined cryptocurrency, quantum-safe cryptocurrency, fair launch, no premine, RandomX, SQIsign"
   jsonLd={homeJsonLd}
 />
 

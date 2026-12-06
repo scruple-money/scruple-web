@@ -37,11 +37,11 @@
 </script>
 
 <SeoHead
-  title="Scruple Protocol Specification — v1.0"
+  title="Scruple Protocol Specification (v1.0)"
   description="The complete Scruple (XSL / ℈) protocol specification: frozen consensus constants, canonical wire formats, SQIsign authorisation, RandomX proof of work, LWMA difficulty, and deterministic genesis."
   path="/spec/"
   image="/og-spec.png"
-  imageAlt="Scruple Protocol Specification v1.0 — Frozen consensus constants, canonical wire formats, SQIsign & RandomX."
+  imageAlt="Scruple Protocol Specification v1.0 - Frozen consensus constants, canonical wire formats, SQIsign & RandomX."
   type="article"
   keywords="Scruple specification, XSL consensus rules, wire format, SQIsign, RandomX, LWMA difficulty, Bech32m, deterministic genesis"
   jsonLd={specJsonLd}

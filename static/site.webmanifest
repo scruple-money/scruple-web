@@ -1,7 +1,7 @@
 {
-  "name": "Scruple — Money measured in grains",
+  "name": "Scruple - Digital cash you can mine on your laptop",
   "short_name": "Scruple",
-  "description": "A minimalist, post-quantum, CPU-mined UTXO currency. One scruple per block, forever.",
+  "description": "Quantum-safe digital money you can mine on your laptop or desktop. Fair launch with zero premine and 1 XSL per block forever.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3efe4",

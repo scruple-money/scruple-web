@@ -6,16 +6,19 @@
     title,
     description,
     path = '/',
-    image = '/og-image.png',
-    imageAlt = 'Scruple (XSL / ℈) — Post-quantum, CPU-mined UTXO currency',
+    image = '/og-image.png?v=2',
+    imageAlt = 'Scruple (XSL) - Digital cash you can mine on your laptop. Quantum-safe, CPU-mined, zero premine.',
     type = 'website',
-    keywords = 'Scruple, XSL, post-quantum cryptocurrency, SQIsign, RandomX, CPU-mined, UTXO, tail emission, fair launch',
+    keywords = 'Scruple, XSL, mine crypto on laptop, CPU-mined cryptocurrency, quantum-safe cryptocurrency, fair launch, no premine, RandomX, SQIsign',
     jsonLd = null
   } = $props();
 
   let canonicalUrl = $derived(`${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`);
   let imageUrl = $derived(
     image.startsWith('http') ? image : `${SITE_URL}${image.startsWith('/') ? image : `/${image}`}`
+  );
+  let imageType = $derived(
+    imageUrl.split('?')[0].endsWith('.svg') ? 'image/svg+xml' : 'image/png'
   );
   let jsonLdScript = $derived.by(() => {
     if (!jsonLd) return '';
@@ -40,12 +43,14 @@
   <meta property="og:description" content={description} />
   <meta property="og:image" content={imageUrl} />
   <meta property="og:image:secure_url" content={imageUrl} />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:type" content={imageType} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imageAlt} />
 
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:domain" content="scruple.money" />
+  <meta name="twitter:url" content={canonicalUrl} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={imageUrl} />

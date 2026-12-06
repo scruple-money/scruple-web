@@ -40,11 +40,11 @@
 </script>
 
 <SeoHead
-  title="Scruple Whitepaper — A post-quantum, CPU-mined currency"
+  title="Scruple Whitepaper (v1.0) - Post-quantum, CPU-mined currency"
   description="The Scruple whitepaper (v1.0): SQIsign post-quantum signatures, RandomX proof of work, compact positional UTXOs, fixed tail emission, and a self-contained deterministic genesis."
   path="/whitepaper/"
   image="/og-whitepaper.png"
-  imageAlt="Scruple Whitepaper v1.0 — A minimalist, post-quantum, CPU-mined UTXO currency."
+  imageAlt="Scruple Whitepaper v1.0 - A minimalist, post-quantum, CPU-mined UTXO currency."
   type="article"
   keywords="Scruple whitepaper, XSL, SQIsign Level 1, RandomX, post-quantum cryptocurrency, UTXO, tail emission, fair launch"
   jsonLd={whitepaperJsonLd}
