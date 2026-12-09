@@ -31,6 +31,8 @@
         <div>
           <p class="mono head">Network</p>
           <a href="https://explorer.scruple.money" target="_blank" rel="noopener noreferrer">Block explorer <span class="arr">↗</span></a>
+          <a href="https://talk.scruple.money" target="_blank" rel="noopener noreferrer">Forum <span class="arr">↗</span></a>
+          <a href="https://github.com/scruple-money/awesome-scruple" target="_blank" rel="noopener noreferrer">Directory <span class="arr">↗</span></a>
           <a href="https://github.com/scruple-money" target="_blank" rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
           <p class="stat">Genesis 03 Dec 2026</p>
           <p class="stat">MIT licensed · Rust</p>

@@ -5,12 +5,12 @@
 
   const links = [
     { href: '/#download', label: 'Download' },
-    { href: '/#compare', label: 'Compare' },
-    { href: '/#economics', label: 'Inflation' },
     { href: '/whitepaper/', label: 'Whitepaper' },
     { href: '/spec/', label: 'Spec' },
     { href: 'https://explorer.scruple.money', label: 'Explorer', external: true },
-    { href: 'https://docs.scruple.money', label: 'Docs', external: true }
+    { href: 'https://docs.scruple.money', label: 'Docs', external: true },
+    { href: 'https://talk.scruple.money', label: 'Forum', external: true },
+    { href: 'https://github.com/scruple-money/awesome-scruple', label: 'Directory', external: true }
   ];
 
   let path = $derived(page.url.pathname);
