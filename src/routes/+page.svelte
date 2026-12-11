@@ -308,67 +308,65 @@
     </div>
 
     <div class="layers-grid" data-reveal>
-      <article class="layer-card">
+      <article class="layer-card layer-l1">
         <div class="layer-top">
           <span class="mono layer-badge">Layer 1 · Blockchain</span>
-          <span class="mono layer-role">Savings &amp; final settlement</span>
+          <span class="mono layer-role">Savings &amp; settlement</span>
         </div>
-        <h3>The currency system</h3>
-        <p class="layer-desc">
-          The base proof-of-work blockchain is meant for large value, long-term storage, and
-          important transactions where you refuse to trust anyone. Its rules stay small and frozen
-          so anyone can audit the full supply from an ordinary computer.
-        </p>
-
-        <div class="layer-lists">
-          <div class="layer-col">
-            <p class="mono list-head good-head">Built for</p>
-            <ul class="layer-pros">
-              <li>Trustless, permissionless, decentralized ownership</li>
-              <li>Post-quantum SQIsign security &amp; native <code>xsl2:</code> multisig</li>
-              <li>Hard settlement finality backed by open CPU mining</li>
-            </ul>
-          </div>
-          <div class="layer-col">
-            <p class="mono list-head trade-head">Honest trade-offs</p>
-            <ul class="layer-cons">
-              <li>Slower confirmations (~5-minute block interval)</li>
-              <li>Bounded 1 MB blocks — does not scale to billions of retail payments</li>
-              <li>Public ledger — balances and flows are not private on-chain</li>
-            </ul>
-          </div>
+        <div class="layer-overview">
+          <h3>The currency system</h3>
+          <p class="layer-desc">
+            The base proof-of-work blockchain is built for savings, large transfers, and trustless
+            self-custody. Its rules stay small and fixed so anyone can verify the entire supply on
+            an ordinary computer.
+          </p>
+        </div>
+        <div class="layer-block">
+          <p class="mono list-head good-head">Built for</p>
+          <ul class="layer-pros">
+            <li>Trustless ownership with zero middlemen</li>
+            <li>Quantum-safe SQIsign keys &amp; native multisig</li>
+            <li>Hard finality backed by open CPU mining</li>
+          </ul>
+        </div>
+        <div class="layer-block">
+          <p class="mono list-head trade-head">Honest trade-offs</p>
+          <ul class="layer-cons">
+            <li>~5-minute average block confirmations</li>
+            <li>1 MB blocks limit on-chain retail volume</li>
+            <li>Public ledger with visible on-chain balances</li>
+          </ul>
         </div>
       </article>
 
       <article class="layer-card layer-l2">
         <div class="layer-top">
-          <span class="mono layer-badge">Layer 2 · Federated eCash Mints</span>
+          <span class="mono layer-badge">Layer 2 · eCash Mints</span>
           <span class="mono layer-role">Everyday cash &amp; privacy</span>
         </div>
-        <h3>The payments system</h3>
-        <p class="layer-desc">
-          Built directly over unmodified Scruple L1 (<code>scruple-mint</code> / SIP-0002),
-          federated eCash mints hold L1 reserves in M-of-N <code>xsl2:</code> multisig vaults and
-          issue private post-quantum bearer notes verified with hash-based STARK proofs.
-        </p>
-
-        <div class="layer-lists">
-          <div class="layer-col">
-            <p class="mono list-head good-head">Built for</p>
-            <ul class="layer-pros">
-              <li>Instant, nearly free transactions down to 1 grain at global scale</li>
-              <li>Private by default — STARKs hide amounts &amp; unlink spends (zero elliptic curves)</li>
-              <li>No channels, no inbound liquidity, and zero L1 hard forks</li>
-            </ul>
-          </div>
-          <div class="layer-col">
-            <p class="mono list-head trade-head">Honest trade-offs</p>
-            <ul class="layer-cons">
-              <li>Custodial trust trade-off: relies on an M-of-N guardian federation</li>
-              <li>Designed for everyday spending balances, not long-term cold storage</li>
-              <li>Experimental software (<code>scruple-mint</code>) — unaudited, devnet &amp; testnet first</li>
-            </ul>
-          </div>
+        <div class="layer-overview">
+          <h3>The payments system</h3>
+          <p class="layer-desc">
+            Community-run mints hold real XSL in shared on-chain vaults and issue private notes
+            backed 1:1. Spend them instantly for everyday purchases, or redeem back to Layer 1
+            anytime.
+          </p>
+        </div>
+        <div class="layer-block">
+          <p class="mono list-head good-head">Built for</p>
+          <ul class="layer-pros">
+            <li>Instant, near-free payments down to 1 grain</li>
+            <li>Private by default: amounts &amp; history stay hidden</li>
+            <li>No channels, locked funds, or base-chain changes</li>
+          </ul>
+        </div>
+        <div class="layer-block">
+          <p class="mono list-head trade-head">Honest trade-offs</p>
+          <ul class="layer-cons">
+            <li>Custodial: relies on honest mint guardians</li>
+            <li>Built for pocket change, not long-term savings</li>
+            <li>Early, unaudited software (devnet &amp; testnet first)</li>
+          </ul>
         </div>
       </article>
     </div>
@@ -1066,35 +1064,47 @@
   .layers-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.2rem, 2.6vw, 2rem);
-    align-items: stretch;
+    grid-template-rows: auto auto auto auto;
+    border: 1px solid var(--line-strong);
+    border-top: 0;
+    background: var(--paper-hi);
   }
 
   .layer-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--line-strong);
-    background: var(--paper-hi);
-    padding: clamp(1.35rem, 2.8vw, 2.15rem);
-    box-shadow: 8px 8px 0 rgba(23, 20, 13, 0.055);
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+    border-top: 3px solid var(--ink);
+  }
+
+  .layer-card.layer-l1 {
+    border-right: 1px solid var(--line-strong);
   }
 
   .layer-card.layer-l2 {
-    border-top: 3px solid var(--rust);
+    border-top-color: var(--rust);
   }
 
   .layer-top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 0.5rem 1rem;
+    gap: 0.45rem 1rem;
     flex-wrap: wrap;
-    padding-bottom: 0.85rem;
-    margin-bottom: 1.15rem;
+    padding: 0.95rem clamp(1.35rem, 2.8vw, 2.15rem);
     border-bottom: 1px solid var(--line);
+    background: rgba(23, 20, 13, 0.025);
+  }
+
+  .layer-l2 .layer-top {
+    background: rgba(168, 58, 30, 0.04);
   }
 
   .layer-badge {
+    color: var(--ink);
+  }
+
+  .layer-l2 .layer-badge {
     color: var(--rust);
   }
 
@@ -1102,19 +1112,24 @@
     color: var(--muted);
   }
 
+  .layer-overview {
+    padding: clamp(1.4rem, 2.8vw, 2rem) clamp(1.35rem, 2.8vw, 2.15rem)
+      clamp(1.3rem, 2.5vw, 1.85rem);
+    border-bottom: 1px solid var(--line);
+  }
+
   .layer-card h3 {
-    font-size: clamp(1.85rem, 3vw, 2.45rem);
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.9rem, 3vw, 2.45rem);
+    margin-bottom: 0.7rem;
   }
 
   .layer-desc {
     color: var(--ink-2);
     font-size: 0.98rem;
     line-height: 1.58;
-    margin-bottom: 1.45rem;
+    max-width: 52ch;
   }
 
-  .layer-card code,
   .wallet-bridge code {
     font-family: var(--mono);
     font-size: 0.82em;
@@ -1123,17 +1138,18 @@
     padding: 0.05em 0.28em;
   }
 
-  .layer-lists {
-    margin-top: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem 1.5rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--line-strong);
+  .layer-block {
+    padding: 1.25rem clamp(1.35rem, 2.8vw, 2.15rem) 1.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .layer-block:last-child {
+    border-bottom: 0;
+    padding-bottom: clamp(1.45rem, 2.8vw, 1.9rem);
   }
 
   .list-head {
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.7rem;
   }
 
   .good-head {
@@ -1154,9 +1170,9 @@
   .layer-pros li,
   .layer-cons li {
     position: relative;
-    padding: 0.32rem 0 0.32rem 1.25rem;
-    font-size: 0.89rem;
-    line-height: 1.48;
+    padding: 0.34rem 0 0.34rem 1.35rem;
+    font-size: 0.94rem;
+    line-height: 1.46;
     color: var(--ink-2);
   }
 
@@ -1773,8 +1789,7 @@
     .split,
     .split.wide,
     .ledger-grid,
-    .run-grid,
-    .layers-grid {
+    .run-grid {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1784,6 +1799,23 @@
 
     .features {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .layers-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+
+    .layer-card {
+      grid-row: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .layer-card.layer-l1 {
+      border-right: 0;
     }
   }
 
@@ -1807,12 +1839,6 @@
     .epoch:nth-child(3),
     .flow-step:last-child {
       border-bottom: 0;
-    }
-  }
-
-  @media (max-width: 620px) {
-    .layer-lists {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 
