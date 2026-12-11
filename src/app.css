@@ -289,7 +289,9 @@ hr {
   font-size: 1.08rem;
   line-height: 1.68;
   color: var(--ink-2);
+  width: 100%;
   max-width: 72ch;
+  min-width: 0;
   overflow-wrap: break-word;
 }
 
@@ -428,6 +430,17 @@ hr {
   white-space: pre;
 }
 
+.doc .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.6rem 0;
+}
+
+.doc .table-wrap table {
+  margin: 0;
+}
+
 .doc table {
   width: 100%;
   border-collapse: collapse;
@@ -453,6 +466,10 @@ hr {
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--line);
   vertical-align: top;
+}
+
+.doc td code {
+  overflow-wrap: normal;
 }
 
 .doc tr:nth-child(even) td {
@@ -534,6 +551,11 @@ hr {
   .doc h3 {
     font-size: 15pt;
     break-after: avoid;
+  }
+
+  .doc .table-wrap {
+    overflow: visible;
+    break-inside: avoid;
   }
 
   .doc pre,

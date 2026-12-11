@@ -60,5 +60,7 @@ export function parseDoc(md, { numbered = false, dropTitle = false } = {}) {
     return `<h3 id="${id}" class="toc-anchor">${label}${inner}</h3>`;
   });
 
+  html = html.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-wrap"><table>$1</table></div>');
+
   return { html, toc };
 }

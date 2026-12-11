@@ -17,6 +17,7 @@
         <div>
           <p class="mono head">Learn</p>
           <a href="/#basics">Why Scruple</a>
+          <a href="/#scaling">Two-layer scaling (L1 + L2)</a>
           <a href="/#compare">Compare currencies</a>
           <a href="/#economics">Inflation vs Bitcoin</a>
           <a href="/#under-the-hood">Under the hood</a>
@@ -26,6 +27,7 @@
           <a href="/whitepaper/">Whitepaper</a>
           <a href="/spec/">Protocol specification</a>
           <a href="/scruple-whitepaper.pdf">Whitepaper PDF</a>
+          <a href="https://github.com/scruple-money/scruple-mint" target="_blank" rel="noopener noreferrer">Federated eCash L2 <span class="arr">↗</span></a>
           <a href="https://docs.scruple.money" target="_blank" rel="noopener noreferrer">Documentation <span class="arr">↗</span></a>
         </div>
         <div>

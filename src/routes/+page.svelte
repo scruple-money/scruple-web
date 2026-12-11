@@ -113,11 +113,19 @@
     },
     {
       feature: 'Main focus',
-      scruple: 'Simple, quantum-safe digital cash',
+      scruple: 'Simple, quantum-safe money system',
       btc: 'Store of value, deepest liquidity',
       eth: 'Smart contracts & DeFi',
       sol: 'High-speed apps & trading',
       xmr: 'Private, untraceable cash'
+    },
+    {
+      feature: 'Scaling & privacy strategy',
+      scruple: 'Trustless L1 + PQ federated eCash L2',
+      btc: 'Lightning Network, eCash mints',
+      eth: 'L2 rollups',
+      sol: 'High-throughput L1',
+      xmr: 'On-chain privacy L1'
     }
   ];
 
@@ -158,12 +166,13 @@
     'Ownership-proven FSS-RBF fee bumps and 0-conf double-spend proofs',
     'Headers-first P2P sync, DNS seed discovery, and Dandelion++ relay',
     'Encrypted 24-word HD wallet (Argon2id + ChaCha20-Poly1305) with coin control',
-    'Disk-backed redb storage with undo logs, --prune N, and optional --txindex'
+    'Disk-backed redb storage with undo logs, --prune N, and optional --txindex',
+    'Post-quantum federated eCash mint & wallet stack (scruple-mint, SIP-0002 — devnet/testnet)'
   ];
 
   const todo = [
-    'Independent security audit of consensus and cryptography code',
-    'More community-run mainnet seed nodes and public explorers',
+    'Independent security audit of L1 consensus, cryptography, and scruple-mint L2',
+    'More community-run mainnet seed nodes, public explorers, and eCash federations',
     'Fully reproducible release builds across all platforms',
     'A second independent node implementation written from the spec'
   ];
@@ -259,12 +268,13 @@
         </p>
         <p>
           A lot of crypto projects try to become app stores, financial casinos, or governance clubs.
-          Scruple deliberately sticks to one job: holding and sending money safely without trusting a
-          bank, a company, or a developer committee.
+          Scruple deliberately sticks to one job: being a complete, dependable money system without
+          trusting a bank, a company, or a developer committee.
         </p>
         <p>
-          Keeping the rules small means anyone with a normal computer can download the node, verify
-          the entire history themselves, and compete fairly to mine new blocks.
+          Keeping the base rules small means anyone with a normal computer can download the node,
+          verify the entire history themselves, and compete fairly to mine new blocks — while
+          layered eCash mints handle fast, private everyday payments on top.
         </p>
       </div>
 
@@ -282,10 +292,137 @@
   </div>
 </section>
 
-<section class="section alt" id="download">
+<section class="section alt" id="scaling">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">02 / DOWNLOAD</span>
+      <span class="num">02 / VISION &amp; SCALING</span>
+      <h2>Simple money only.<br /><em>Two layers, honest trade-offs.</em></h2>
+    </div>
+
+    <div class="vision-intro" data-reveal>
+      <p class="lede">
+        Scruple is designed to be a money system — nothing more, nothing less. No single layer can
+        be maximally decentralized, globally scalable, and private all at once, so Scruple splits
+        the job cleanly across two post-quantum layers.
+      </p>
+    </div>
+
+    <div class="layers-grid" data-reveal>
+      <article class="layer-card">
+        <div class="layer-top">
+          <span class="mono layer-badge">Layer 1 · Blockchain</span>
+          <span class="mono layer-role">Savings &amp; final settlement</span>
+        </div>
+        <h3>The currency system</h3>
+        <p class="layer-desc">
+          The base proof-of-work blockchain is meant for large value, long-term storage, and
+          important transactions where you refuse to trust anyone. Its rules stay small and frozen
+          so anyone can audit the full supply from an ordinary computer.
+        </p>
+
+        <div class="layer-lists">
+          <div class="layer-col">
+            <p class="mono list-head good-head">Built for</p>
+            <ul class="layer-pros">
+              <li>Trustless, permissionless, decentralized ownership</li>
+              <li>Post-quantum SQIsign security &amp; native <code>xsl2:</code> multisig</li>
+              <li>Hard settlement finality backed by open CPU mining</li>
+            </ul>
+          </div>
+          <div class="layer-col">
+            <p class="mono list-head trade-head">Honest trade-offs</p>
+            <ul class="layer-cons">
+              <li>Slower confirmations (~5-minute block interval)</li>
+              <li>Bounded 1 MB blocks — does not scale to billions of retail payments</li>
+              <li>Public ledger — balances and flows are not private on-chain</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="layer-card layer-l2">
+        <div class="layer-top">
+          <span class="mono layer-badge">Layer 2 · Federated eCash Mints</span>
+          <span class="mono layer-role">Everyday cash &amp; privacy</span>
+        </div>
+        <h3>The payments system</h3>
+        <p class="layer-desc">
+          Built directly over unmodified Scruple L1 (<code>scruple-mint</code> / SIP-0002),
+          federated eCash mints hold L1 reserves in M-of-N <code>xsl2:</code> multisig vaults and
+          issue private post-quantum bearer notes verified with hash-based STARK proofs.
+        </p>
+
+        <div class="layer-lists">
+          <div class="layer-col">
+            <p class="mono list-head good-head">Built for</p>
+            <ul class="layer-pros">
+              <li>Instant, nearly free transactions down to 1 grain at global scale</li>
+              <li>Private by default — STARKs hide amounts &amp; unlink spends (zero elliptic curves)</li>
+              <li>No channels, no inbound liquidity, and zero L1 hard forks</li>
+            </ul>
+          </div>
+          <div class="layer-col">
+            <p class="mono list-head trade-head">Honest trade-offs</p>
+            <ul class="layer-cons">
+              <li>Custodial trust trade-off: relies on an M-of-N guardian federation</li>
+              <li>Designed for everyday spending balances, not long-term cold storage</li>
+              <li>Experimental software (<code>scruple-mint</code>) — unaudited, devnet &amp; testnet first</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="wallet-bridge" data-reveal>
+      <div class="bridge-copy">
+        <p class="mono sub-kicker">One built-in wallet · Seamless L1 ⇄ L2 swaps</p>
+        <h3>Move between vault and pocket change in one place.</h3>
+        <p>
+          Using both layers should feel like moving money between a savings vault and the cash in
+          your pocket. Scruple's built-in wallet makes it easy to swap coins from on-chain L1 into
+          a federated mint for instant, private spending — and redeem them back on-chain whenever
+          you want trustless self-custody.
+        </p>
+      </div>
+
+      <div class="bridge-flow" aria-label="Layer 1 and Layer 2 swap flow">
+        <div class="flow-step">
+          <span class="mono flow-tag">01 · Mint</span>
+          <strong>On-chain L1 → eCash</strong>
+          <p>Deposit XSL into a federation's <code>xsl2:</code> multisig vault to receive private bearer notes.</p>
+        </div>
+        <div class="flow-step">
+          <span class="mono flow-tag">02 · Spend</span>
+          <strong>Instant &amp; private</strong>
+          <p>Pay anyone in milliseconds with near-zero fees and post-quantum STARK unlinkability.</p>
+        </div>
+        <div class="flow-step">
+          <span class="mono flow-tag">03 · Melt</span>
+          <strong>eCash → On-chain L1</strong>
+          <p>Swap notes back to your own trustless L1 address whenever your balance grows.</p>
+        </div>
+      </div>
+
+      <div class="bridge-foot mono">
+        <span>100% post-quantum end-to-end (SQIsign · ML-DSA-65 · BLAKE3 STARKs)</span>
+        <div class="bridge-links">
+          <a href="https://github.com/scruple-money/scruple-mint" target="_blank" rel="noopener noreferrer">
+            scruple-mint on GitHub ↗
+          </a>
+          <span>·</span>
+          <a href="https://github.com/scruple-money/sips/blob/master/sip-0002.md" target="_blank" rel="noopener noreferrer">
+            Read SIP-0002 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="num">03 / DOWNLOAD</span>
       <h2>Run a node.<br /><em>Mine from home.</em></h2>
     </div>
 
@@ -320,10 +457,10 @@
   </div>
 </section>
 
-<section class="section" id="compare">
+<section class="section alt" id="compare">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">03 / COMPARISON</span>
+      <span class="num">04 / COMPARISON</span>
       <h2>How Scruple compares<br /><em>to major currencies.</em></h2>
     </div>
 
@@ -379,9 +516,9 @@
         <p>
           Monero is Scruple's closest philosophical cousin: both launched fairly, both use RandomX so
           ordinary CPUs can mine, and both use perpetual tail emission instead of halvings. Monero
-          focuses on hiding amounts and recipients on-chain, which brings extra complexity and
-          regulatory pushback. Scruple keeps a transparent, easily auditable ledger, adds
-          quantum-safe signatures, and uses lightweight Dandelion++ relay to protect user IPs.
+          hides amounts and recipients directly on-chain, which adds protocol complexity. Scruple
+          keeps L1 transparent, auditable, and quantum-safe, while moving instant private payments
+          to post-quantum federated eCash mints on L2.
         </p>
       </article>
       <article class="vs-card">
@@ -401,7 +538,7 @@
 <section class="section dark" id="economics">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">04 / SUPPLY &amp; INFLATION</span>
+      <span class="num">05 / SUPPLY &amp; INFLATION</span>
       <h2>One coin per block.<br /><em>Inflation drops every year.</em></h2>
     </div>
 
@@ -435,7 +572,7 @@
 <section class="section alt" id="under-the-hood">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">05 / CRYPTOGRAPHY &amp; MINING</span>
+      <span class="num">06 / CRYPTOGRAPHY &amp; MINING</span>
       <h2>Post-quantum math.<br /><em>CPU-first proof of work.</em></h2>
     </div>
 
@@ -531,7 +668,7 @@
 <section class="section" id="ledger">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">06 / THE LEDGER</span>
+      <span class="num">07 / THE LEDGER</span>
       <h2>Minimal protocol,<br /><em>compact on disk.</em></h2>
     </div>
 
@@ -552,7 +689,7 @@
 <section class="section alt" id="cli">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">07 / CLI &amp; VERIFICATION</span>
+      <span class="num">08 / CLI &amp; VERIFICATION</span>
       <h2>Run headless.<br /><em>Verify everything.</em></h2>
     </div>
 
@@ -601,7 +738,7 @@
 <section class="section" id="status">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <span class="num">08 / PROJECT STATUS</span>
+      <span class="num">09 / PROJECT STATUS</span>
       <h2>Working software.<br /><em>Early days.</em></h2>
     </div>
 
@@ -920,9 +1057,214 @@
   }
 
   .dl-intro,
-  .compare-intro {
-    max-width: 62ch;
+  .compare-intro,
+  .vision-intro {
+    max-width: 64ch;
     margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+  }
+
+  .layers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.6vw, 2rem);
+    align-items: stretch;
+  }
+
+  .layer-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-hi);
+    padding: clamp(1.35rem, 2.8vw, 2.15rem);
+    box-shadow: 8px 8px 0 rgba(23, 20, 13, 0.055);
+  }
+
+  .layer-card.layer-l2 {
+    border-top: 3px solid var(--rust);
+  }
+
+  .layer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .layer-badge {
+    color: var(--rust);
+  }
+
+  .layer-role {
+    color: var(--muted);
+  }
+
+  .layer-card h3 {
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .layer-desc {
+    color: var(--ink-2);
+    font-size: 0.98rem;
+    line-height: 1.58;
+    margin-bottom: 1.45rem;
+  }
+
+  .layer-card code,
+  .wallet-bridge code {
+    font-family: var(--mono);
+    font-size: 0.82em;
+    color: var(--rust-deep);
+    background: rgba(168, 58, 30, 0.07);
+    padding: 0.05em 0.28em;
+  }
+
+  .layer-lists {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .list-head {
+    margin-bottom: 0.65rem;
+  }
+
+  .good-head {
+    color: var(--olive);
+  }
+
+  .trade-head {
+    color: var(--rust);
+  }
+
+  .layer-pros,
+  .layer-cons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .layer-pros li,
+  .layer-cons li {
+    position: relative;
+    padding: 0.32rem 0 0.32rem 1.25rem;
+    font-size: 0.89rem;
+    line-height: 1.48;
+    color: var(--ink-2);
+  }
+
+  .layer-pros li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--olive);
+    font-family: var(--mono);
+  }
+
+  .layer-cons li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+    font-family: var(--mono);
+  }
+
+  .wallet-bridge {
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    border: 1px solid var(--line-strong);
+    background: var(--paper-hi);
+  }
+
+  .bridge-copy {
+    padding: clamp(1.35rem, 2.8vw, 2.15rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bridge-copy h3 {
+    font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .bridge-copy p:last-child {
+    max-width: 68ch;
+    color: var(--ink-2);
+    font-size: 0.98rem;
+    line-height: 1.58;
+  }
+
+  .bridge-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .flow-step {
+    padding: 1.25rem clamp(1.25rem, 2.4vw, 1.8rem);
+    border-right: 1px solid var(--line);
+  }
+
+  .flow-step:last-child {
+    border-right: 0;
+  }
+
+  .flow-tag {
+    display: block;
+    color: var(--rust);
+    margin-bottom: 0.45rem;
+  }
+
+  .flow-step strong {
+    display: block;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+
+  .flow-step p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .bridge-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 0.95rem clamp(1.35rem, 2.8vw, 2.15rem);
+    border-top: 1px solid var(--line);
+    background: rgba(23, 20, 13, 0.025);
+    color: var(--muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bridge-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .bridge-links a {
+    color: var(--rust-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .bridge-links a:hover {
+    color: var(--rust);
   }
 
   .onboarding {
@@ -1419,7 +1761,7 @@
 
   @media (max-width: 1080px) {
     .hero-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .hero-seal {
@@ -1431,12 +1773,13 @@
     .split,
     .split.wide,
     .ledger-grid,
-    .run-grid {
-      grid-template-columns: 1fr;
+    .run-grid,
+    .layers-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .vs-cards {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .features {
@@ -1448,19 +1791,28 @@
     .cards,
     .onboarding,
     .epochs,
-    .status-grid {
-      grid-template-columns: 1fr;
+    .status-grid,
+    .bridge-flow {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .card,
-    .epoch {
+    .epoch,
+    .flow-step {
       border-right: 0;
       border-bottom: 1px solid var(--line-strong);
     }
 
     .card:last-child,
-    .epoch:nth-child(3) {
+    .epoch:nth-child(3),
+    .flow-step:last-child {
       border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .layer-lists {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
